@@ -4,14 +4,14 @@
 **Branch pattern:** `feature/04-employee-maintenance`
 **Status:** Draft
 **Created:** 2026-11-28
-**Input:** Add and edit the people who use the system: employees and contractors. Set their access role, keep basic profile information, and deactivate them when they leave.
+**Input:** Add and edit the people who use the system. Set their access role, keep basic profile information, and deactivate them when they leave.
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md)
 
 ---
 
 ## User Stories
 
-### US-4.1: Add an employee or contractor
+### US-4.1: Add a person
 
 **As an** admin
 **I want to** add a person with name, title, email, username, and access role
@@ -44,7 +44,7 @@
 ### US-4.4: Deactivate a person
 
 **As an** admin
-**I want to** deactivate someone who has left or whose contract ended
+**I want to** deactivate someone who has left or who no longer works on projects
 **So that** they can no longer log in but their time history is kept
 
 **Priority:** P1
@@ -54,11 +54,11 @@
 ### US-4.5: Find and list people
 
 **As an** admin or project manager
-**I want to** see everyone in one list and filter by employee/contractor and active/inactive
+**I want to** see everyone in one list and filter by access role and active/inactive
 **So that** I can find who to assign to a project
 
 **Priority:** P2
-**Independent test:** Filter by contractors; only contractors are listed
+**Independent test:** Filter by team members; only team members are listed
 **Acceptance scenarios:** see ### US-4.5 under Gherkin AC
 
 ---
@@ -70,7 +70,7 @@
 **Person record**
 
 - **FR-001**: A person MUST have a **name**, a **username** (unique), an **email** address, and an **access role** (`ADMIN`, `PROJECT_MANAGER`, `TEAM_MEMBER`).
-- **FR-002**: A person MUST be marked as **Employee** or **Contractor**. Contractors are not company employees but enter time the same way and so need an account.
+- **FR-002**: Everyone who works on projects, including contractors, is a `TEAM_MEMBER`. The system makes no distinction between employees and contractors.
 - **FR-003**: A person MAY have a **title** (shown where the person's title is needed).
 - **FR-004**: Every person has a hidden internal **ID** that means nothing and never changes. Time, expenses, and assignments connect to the person by this ID.
 - **FR-005**: The system MUST NOT store social security numbers, salary, bank details, or any payroll information. Employees are paid by a separate payroll system.
@@ -78,8 +78,8 @@
 
 **Editing and profiles**
 
-- **FR-007**: `ADMIN` MAY edit any person's name, title, email, username, type, and active flag. Only an `ADMIN` MAY change an access role to or from `ADMIN`.
-- **FR-008**: Each person MAY edit their own name, title, email, and password. They MUST NOT change their own access role, type, username, or active flag.
+- **FR-007**: `ADMIN` MAY edit any person's name, title, email, username, and active flag. Only an `ADMIN` MAY change an access role to or from `ADMIN`.
+- **FR-008**: Each person MAY edit their own name, title, email, and password. They MUST NOT change their own access role, username, or active flag.
 - **FR-009**: `ADMIN` MAY set a new temporary password for anyone who forgot theirs.
 - **FR-010**: A project manager MAY see the list of people (to assign them to projects) but MUST NOT edit them.
 
@@ -94,7 +94,6 @@
 
 ## Assumptions
 
-- A contractor has an account and enters hours the same as an employee; the system only needs to know which they are (client: "I might want to know when we enter the people who are contracted versus employees").
 - Employees are salaried, so there is no pay rate for people. Billing rates belong to billing roles on projects, not to people.
 - A person has one email; reminders and invoice-approval notices go to it.
 - An admin appoints other admins (the accounting clerk / office admin).
@@ -129,7 +128,7 @@
 
 ## Key Entities
 
-- **Employee**: a person (employee or contractor) who logs in. Has name, title, email, username, password, access role, type, and active flag
+- **Employee**: a person who logs in. Has name, title, email, username, password, access role, and active flag
 
 ---
 
@@ -150,27 +149,20 @@ Sheet: **Employees**.
 | `password_hash` | String | Required; hashed, never stored in plain text |
 | `must_change_password` | Boolean | True for a temporary password ([Feature 1](feature-01-user-authorization.md)) |
 | `access_role` | String | `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER` |
-| `type` | String | `EMPLOYEE` / `CONTRACTOR` |
 
 ---
 
 ## Gherkin AC
 
-### US-4.1 — Add an employee or contractor
+### US-4.1 — Add a person
 
 #### Scenario: Admin adds a team member
 
 - **Given** an admin is logged in
-- **When** the admin adds "Cole" with username "cole", email, type Employee, and access role TEAM_MEMBER
+- **When** the admin adds "Cole" with username "cole", email, and access role TEAM_MEMBER
 - **Then** the person is saved as active
 - **And** a temporary password is created
 - **And** Cole must change it at first login
-
-#### Scenario: Admin adds a contractor
-
-- **Given** an admin is logged in
-- **When** the admin adds "Sam" with type Contractor
-- **Then** "Sam" is saved and listed as a Contractor
 
 #### Scenario: Duplicate username is rejected
 
@@ -229,8 +221,8 @@ Sheet: **Employees**.
 
 ### US-4.5 — Find and list people
 
-#### Scenario: Filter by contractor
+#### Scenario: Filter by access role
 
-- **Given** two employees and one contractor exist
-- **When** a project manager filters by Contractor
-- **Then** only the contractor is listed
+- **Given** two team members and one project manager exist
+- **When** a project manager filters by TEAM_MEMBER
+- **Then** only the two team members are listed

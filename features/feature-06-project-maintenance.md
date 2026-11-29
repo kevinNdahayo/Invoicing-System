@@ -34,7 +34,7 @@
 ### US-6.3: Assign people to project roles
 
 **As a** project manager
-**I want to** assign employees and contractors to a billing role on the project
+**I want to** assign team members to a billing role on the project
 **So that** they can enter time for that role
 
 **Priority:** P1
@@ -114,7 +114,7 @@
 - **FR-017**: A person MAY be assigned to many projects and MAY hold different roles on different projects.
 - **FR-018**: A person MAY be assigned to **more than one role on the same project** (for example a project manager who also codes can be both Project Manager and Senior Programmer). Each time entry picks one of these assignments (Feature 7).
 - **FR-019**: A person MAY be removed from a project only if they have no time on it; otherwise the assignment is set inactive and stays for history.
-- **FR-020**: Only active people MAY be assigned. Contractors can be assigned the same as employees.
+- **FR-020**: Only active people MAY be assigned.
 
 **Contacts**
 

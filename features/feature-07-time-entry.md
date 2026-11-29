@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/07-time-entry`
 **Status:** Draft
 **Created:** 2026-11-28
-**Input:** Let employees and contractors record the billable hours they worked each day: which project, which billing role, which date, how many hours. Make it quick, allow changes until time is approved, and keep a record of where the time stands (entered, approved, denied, invoiced).
+**Input:** Let team members record the billable hours they worked each day: which project, which billing role, which date, how many hours. Make it quick, allow changes until time is approved, and keep a record of where the time stands (entered, approved, denied, invoiced).
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md), [Feature 6 — Project Maintenance](feature-06-project-maintenance.md)
 
 ---
@@ -13,7 +13,7 @@
 
 ### US-7.1: Enter time
 
-**As a** team member (employee or contractor)
+**As a** team member
 **I want to** enter the hours I worked on a project in a role on a date
 **So that** my billable hours are captured for invoicing
 
@@ -82,7 +82,7 @@
 - **FR-008**: If a person holds more than one role on the same project, they MUST choose which role the time belongs to.
 - **FR-009**: A person MAY enter time for any date from the project start date up to today. Future dates MUST be rejected.
 - **FR-010**: The system SHOULD make entry fast: preselect the person's most recently used project and role, and let several entries be added for one day on one screen.
-- **FR-011**: A contractor MUST be able to enter time exactly like an employee.
+- **FR-011**: Every team member MUST enter time the same way.
 - **FR-012**: A person MUST NOT enter, view, or change another person's time. `ADMIN` MAY enter or correct time on behalf of someone (for example for someone on leave); such entries record who entered them.
 
 **Changing entries**

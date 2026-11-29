@@ -13,7 +13,7 @@
 
 ### US-1.1: Log in
 
-**As an** employee or contractor (admin, project manager, or team member)
+**As a** user (admin, project manager, or team member)
 **I want to** log in with my username and password
 **So that** I can use the parts of the system my access role allows
 
@@ -87,7 +87,7 @@
 
 - One password per person; username is unique.
 - The first admin account is created by a seed/script, not a sign-up screen.
-- Accounts for employees and contractors are created in Feature 4. This feature only logs people in and checks what they are allowed to do.
+- Accounts are created in Feature 4. This feature only logs people in and checks what they are allowed to do.
 - The company holds no personal data beyond username, password, name, title, and work email (the client confirmed there is no SSN or other personal identifying information in the system; payroll is done elsewhere). Reasonable security is enough; there is no regulated data.
 - Password reset/recovery is handled by an `ADMIN` setting a new temporary password in Feature 4.
 - Detailed access matrix is in Section 5 of the overview.
@@ -125,7 +125,7 @@
 
 ## Key Entities
 
-- **Employee**: a person who uses the system (employee or contractor). Has a username, password, access role, and active flag (Feature 4)
+- **Employee**: a person who uses the system. Has a username, password, access role, and active flag (Feature 4)
 - **Session**: the logged-in person's identity for one client (employeeId, username, access role, login time)
 
 ---
@@ -184,7 +184,7 @@ Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-i
 
 #### Scenario: Deactivated person cannot log in
 
-- **Given** contractor "sam7" has been deactivated
+- **Given** team member "sam7" has been deactivated
 - **When** "sam7" submits the correct credentials
 - **Then** the system shows "Invalid username or password"
 - **And** no session is created
