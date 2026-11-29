@@ -114,33 +114,27 @@
 
 One row.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `sendTime` | TIME | Default 08:00 |
-| `days` | STRING | Working days included; default Mon–Fri |
-| `holidays` | STRING | Optional list of company holiday dates |
+* setting_id: Integer — Required, unique; assigned automatically, never changes
+* send_time: Time — Default 08:00
+* days: String — Working days included; default Mon–Fri
+* holidays: String — Optional list of company holiday dates
 
 ### `reminders` table
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `employeeId` | INTEGER FK | → `employees.id` |
-| `missingDate` | DATE | Unique per employee |
-| `sentAt` | DATETIME | Required |
+* reminder_id: Integer — Required, unique; assigned automatically, never changes
+* employee_id: Integer — References `employees.employee_id`
+* missing_date: Date — Unique per employee
+* sent_at: DateTime — Required
 
 ### `not_working_days` table
 
 Days a person is not working, and admin exclusions for a date range; no reminder is sent for them.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `employeeId` | INTEGER FK | → `employees.id` |
-| `startDate` | DATE | Required |
-| `endDate` | DATE | Required; equals `startDate` for a single day |
-| `markedBy` | INTEGER FK | → `employees.id` (self, manager or admin) |
+* not_working_day_id: Integer — Required, unique; assigned automatically, never changes
+* employee_id: Integer — References `employees.employee_id`
+* start_date: Date — Required
+* end_date: Date — Required; equals `start_date` for a single day
+* marked_by: Integer — References `employees.employee_id` (self, manager or admin)
 
 ---
 

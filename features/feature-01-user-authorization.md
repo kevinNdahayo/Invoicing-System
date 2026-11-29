@@ -136,24 +136,20 @@
 
 Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-in:
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Existing employee |
-| `username` | STRING | Required, unique |
-| `passwordHash` | STRING | Required; hash only, never plain text |
-| `accessRole` | ENUM | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`; checked on every action |
-| `status` | ENUM | `INACTIVE` employees cannot log in |
-| `mustChangePassword` | BOOLEAN | True for a temporary password; forces a change at next login |
+* employee_id: Integer — Existing employee
+* username: String — Required, unique
+* password_hash: String — Required; hash only, never plain text
+* access_role: String — `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`; checked on every action
+* is_active: Boolean — Inactive employees cannot log in
+* must_change_password: Boolean — True for a temporary password; forces a change at next login
 
 ### `sessions` table
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment |
-| `token` | STRING | Required, unique |
-| `employeeId` | INTEGER FK | Required, references `employees.id` |
-| `loginAt` | DATETIME | Required |
-| `expirationDate` | DATETIME | Required; ended on log out |
+* session_id: Integer — Required, unique; assigned automatically, never changes
+* token: String — Required, unique
+* employee_id: Integer — Required, references `employees.employee_id`
+* login_at: DateTime — Required
+* expiration_date: DateTime — Required; ended on log out
 
 ---
 

@@ -100,13 +100,11 @@
 
 Sheet: **Roles** (billing roles).
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `name` | STRING | Required; unique |
-| `description` | STRING | Optional |
-| `standardRate` | DECIMAL(10,2) | Required; > 0 |
-| `status` | ENUM | `ACTIVE` / `INACTIVE` |
+* role_id: Integer — Required, unique; assigned automatically, never changes
+* name: String — Required; unique
+* description: String — Optional
+* standard_rate: Decimal — Required; > 0
+* is_active: Boolean — Required, false after deactivation
 
 ---
 
