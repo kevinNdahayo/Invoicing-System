@@ -132,7 +132,28 @@
 
 ## Data Model Requirements
 
-Uses `employees` (owned by [Feature 4](feature-04-employee-maintenance.md)): `username`, `passwordHash`, `accessRole`, `status`.
+### `employees` table
+
+Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-in:
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing employee |
+| `username` | STRING | Required, unique |
+| `passwordHash` | STRING | Required; hash only, never plain text |
+| `accessRole` | ENUM | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`; checked on every action |
+| `status` | ENUM | `INACTIVE` employees cannot log in |
+| `mustChangePassword` | BOOLEAN | True for a temporary password; forces a change at next login |
+
+### `sessions` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `token` | STRING | Required, unique |
+| `employeeId` | INTEGER FK | Required, references `employees.id` |
+| `loginAt` | DATETIME | Required |
+| `expirationDate` | DATETIME | Required; ended on log out |
 
 ---
 

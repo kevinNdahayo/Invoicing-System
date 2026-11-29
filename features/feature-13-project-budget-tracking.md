@@ -122,7 +122,26 @@
 
 ## Data Model Requirements
 
-No table of its own. Reads `projects.budget` and `projects.revisedBudget`, `project_time` with `project_roles.rate`, `expenses`, and `invoice_line_items`. Changes to `revisedBudget` are kept in history with who, when, old and new value, and reason.
+This feature stores only budget changes. Spending is read from these tables:
+
+| Table | Owner | Used for |
+|---|---|---|
+| `projects` (`budget`, `revisedBudget`) | Feature 6 | Budget to compare against |
+| `project_time`, `project_roles` (`rate`) | Feature 7, Feature 6 | Hours × rate for entered, approved and invoiced time |
+| `expenses` | Feature 9 | Billable expenses not yet invoiced |
+| `invoices`, `invoice_line_items` | Feature 10, Feature 11 | Amounts already invoiced |
+
+### `budget_changes` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `projectId` | INTEGER FK | Required, references `projects.id` |
+| `oldBudget` | DECIMAL(12,2) | Required |
+| `newBudget` | DECIMAL(12,2) | Required; > 0 |
+| `reason` | STRING | Required |
+| `changedBy` | INTEGER FK | Required, references `employees.id` |
+| `changedAt` | DATETIME | Required |
 
 ---
 

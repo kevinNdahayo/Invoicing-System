@@ -167,6 +167,8 @@ Sheet: **Invoice**. Company, customer and project header data are copied on crea
 | `periodEnd` | DATE | Billing period end |
 | `status` | ENUM | `PENDING` / `APPROVED` / `INVOICED` / `VOID`; `INVOICED` is locked |
 | `total` | DECIMAL(12,2) | Sum of line totals |
+| `approvedBy` | INTEGER FK | → `employees.id`; set by [Feature 12](feature-12-invoice-approval-sending.md) |
+| `approvedAt` | DATETIME | Set by [Feature 12](feature-12-invoice-approval-sending.md) |
 
 ### `invoice_line_items` table
 
