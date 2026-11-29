@@ -124,20 +124,24 @@
 
 This feature stores only budget changes. Spending is read from these tables:
 
-* projects (budget, revised_budget): Feature 6 — Budget to compare against
-* project_time, project_roles (rate): Feature 7, Feature 6 — Hours × rate for entered, approved and invoiced time
-* expenses: Feature 9 — Billable expenses not yet invoiced
-* invoices, invoice_line_items: Feature 10, Feature 11 — Amounts already invoiced
+| Table | Owner | Used for |
+|---|---|---|
+| projects (budget, revised_budget) | Feature 6 | Budget to compare against |
+| project_time, project_roles (rate) | Feature 7, Feature 6 | Hours × rate for entered, approved and invoiced time |
+| expenses | Feature 9 | Billable expenses not yet invoiced |
+| invoices, invoice_line_items | Feature 10, Feature 11 | Amounts already invoiced |
 
 ### `budget_changes` table
 
-* budget_change_id: Integer — Required, unique; assigned automatically, never changes
-* project_id: Integer — Required, references `projects.project_id`
-* old_budget: Decimal — Required
-* new_budget: Decimal — Required; > 0
-* reason: String — Required
-* changed_by: Integer — Required, references `employees.employee_id`
-* changed_at: DateTime — Required
+| Field | Type | Rules |
+|---|---|---|
+| `budget_change_id` | Integer | Required, unique; assigned automatically, never changes |
+| `project_id` | Integer | Required, references `projects.project_id` |
+| `old_budget` | Decimal | Required |
+| `new_budget` | Decimal | Required; > 0 |
+| `reason` | String | Required |
+| `changed_by` | Integer | Required, references `employees.employee_id` |
+| `changed_at` | DateTime | Required |
 
 ---
 

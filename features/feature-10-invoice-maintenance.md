@@ -154,32 +154,36 @@
 
 Sheet: **Invoice**. Company, customer and project header data are copied on creation.
 
-* invoice_id: Integer — Required, unique; assigned automatically, never changes
-* number: String — Unique; counts up (e.g. `INV-000001`)
-* date: Date — Required
-* term: Integer — 15 or 30; copied from the customer
-* due_date: Date — `date` + `term` days
-* customer_id: Integer — References `customers.customer_id`
-* project_id: Integer — References `projects.project_id`
-* period_start: Date — Billing period start
-* period_end: Date — Billing period end
-* status: String — `PENDING` / `APPROVED` / `INVOICED` / `VOID`; `INVOICED` is locked
-* total: Decimal — Sum of line totals
-* approved_by: Integer — References `employees.employee_id`; set by [Feature 12](feature-12-invoice-approval-sending.md)
-* approved_at: DateTime — Set by [Feature 12](feature-12-invoice-approval-sending.md)
+| Field | Type | Rules |
+|---|---|---|
+| `invoice_id` | Integer | Required, unique; assigned automatically, never changes |
+| `number` | String | Unique; counts up (e.g. `INV-000001`) |
+| `date` | Date | Required |
+| `term` | Integer | 15 or 30; copied from the customer |
+| `due_date` | Date | `date` + `term` days |
+| `customer_id` | Integer | References `customers.customer_id` |
+| `project_id` | Integer | References `projects.project_id` |
+| `period_start` | Date | Billing period start |
+| `period_end` | Date | Billing period end |
+| `status` | String | `PENDING` / `APPROVED` / `INVOICED` / `VOID`; `INVOICED` is locked |
+| `total` | Decimal | Sum of line totals |
+| `approved_by` | Integer | References `employees.employee_id`; set by [Feature 12](feature-12-invoice-approval-sending.md) |
+| `approved_at` | DateTime | Set by [Feature 12](feature-12-invoice-approval-sending.md) |
 
 ### `invoice_line_items` table
 
 Sheet: **Inline Item**. One structure for services and expenses: quantity × rate = total.
 
-* line_item_id: Integer — Required, unique; assigned automatically, never changes
-* invoice_id: Integer — References `invoices.invoice_id`
-* type: String — `SERVICE` / `EXPENSE`
-* date: Date — Expense date, or period end for a service line
-* description: String — Role name (service) or expense description
-* quantity: Decimal — Hours (service) or count (expense)
-* rate: Decimal — Project role rate (service) or unit amount (expense); negative for a credit
-* total: Decimal — `quantity` × `rate`
+| Field | Type | Rules |
+|---|---|---|
+| `line_item_id` | Integer | Required, unique; assigned automatically, never changes |
+| `invoice_id` | Integer | References `invoices.invoice_id` |
+| `type` | String | `SERVICE` / `EXPENSE` |
+| `date` | Date | Expense date, or period end for a service line |
+| `description` | String | Role name (service) or expense description |
+| `quantity` | Decimal | Hours (service) or count (expense) |
+| `rate` | Decimal | Project role rate (service) or unit amount (expense); negative for a credit |
+| `total` | Decimal | `quantity` × `rate` |
 
 ---
 

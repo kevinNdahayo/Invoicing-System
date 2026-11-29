@@ -103,19 +103,21 @@
 
 Sheet: **Company**.
 
-* company_id: Integer — Required, unique; assigned automatically, never changes
-* name: String — Required
-* address_line: String — Required
-* city: String — Required
-* state: String — Required, 2-letter US state
-* zip: String — Required
-* website_url: String — Optional
-* phone: String — Optional
-* email: String — Optional; valid email format
-* check_address: String — Billing info (remit-to): where to mail a check
-* bank_name: String — Billing info (remit-to): wire
-* routing_number: String — Billing info (remit-to): 9 digits
-* account_number: String — Billing info (remit-to); shown in full only to OWNER/ADMIN and on invoices
+| Field | Type | Rules |
+|---|---|---|
+| `company_id` | Integer | Required, unique; assigned automatically, never changes |
+| `name` | String | Required |
+| `address_line` | String | Required |
+| `city` | String | Required |
+| `state` | String | Required, 2-letter US state |
+| `zip` | String | Required |
+| `website_url` | String | Optional |
+| `phone` | String | Optional |
+| `email` | String | Optional; valid email format |
+| `check_address` | String | Billing info (remit-to): where to mail a check |
+| `bank_name` | String | Billing info (remit-to): wire |
+| `routing_number` | String | Billing info (remit-to): 9 digits |
+| `account_number` | String | Billing info (remit-to); shown in full only to OWNER/ADMIN and on invoices |
 
 ---
 

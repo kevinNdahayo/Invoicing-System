@@ -191,50 +191,58 @@
 
 Sheet: **Projects**. The *cost control info* column is held in `manager_id`, `billing_period` and `internal`.
 
-* project_id: Integer — Required, unique; assigned automatically, never changes
-* code: String — Unique; customer number plus a sequence
-* name: String — Required
-* description: String — Optional; printed on invoices
-* customer_id: Integer — References `customers.customer_id`; required
-* start_date: Date — Required
-* est_end_date: Date — Required; not before `start_date`
-* budget: Decimal — Required; initial budget; > 0
-* revised_budget: Decimal — Starts equal to `budget`; changes kept in history
-* manager_id: Integer — References `employees.employee_id` (cost control)
-* billing_period: String — `WEEKLY` / `BIWEEKLY` / `MONTHLY`; default `BIWEEKLY` (cost control)
-* internal: Boolean — True = non-billable internal project (cost control)
-* status: String — `PENDING` / `ACTIVE` / `CLOSED`
+| Field | Type | Rules |
+|---|---|---|
+| `project_id` | Integer | Required, unique; assigned automatically, never changes |
+| `code` | String | Unique; customer number plus a sequence |
+| `name` | String | Required |
+| `description` | String | Optional; printed on invoices |
+| `customer_id` | Integer | References `customers.customer_id`; required |
+| `start_date` | Date | Required |
+| `est_end_date` | Date | Required; not before `start_date` |
+| `budget` | Decimal | Required; initial budget; > 0 |
+| `revised_budget` | Decimal | Starts equal to `budget`; changes kept in history |
+| `manager_id` | Integer | References `employees.employee_id` (cost control) |
+| `billing_period` | String | `WEEKLY` / `BIWEEKLY` / `MONTHLY`; default `BIWEEKLY` (cost control) |
+| `internal` | Boolean | True = non-billable internal project (cost control) |
+| `status` | String | `PENDING` / `ACTIVE` / `CLOSED` |
 
 ### `project_roles` table
 
 Sheet: **Project Role**. Rate by role, by project.
 
-* project_role_id: Integer — Required, unique; assigned automatically, never changes
-* project_id: Integer — References `projects.project_id`
-* role_id: Integer — References `roles.role_id`; unique per project
-* rate: Decimal — Required; defaults from `customer_roles.rate`, else `roles.standard_rate`
+| Field | Type | Rules |
+|---|---|---|
+| `project_role_id` | Integer | Required, unique; assigned automatically, never changes |
+| `project_id` | Integer | References `projects.project_id` |
+| `role_id` | Integer | References `roles.role_id`; unique per project |
+| `rate` | Decimal | Required; defaults from `customer_roles.rate`, else `roles.standard_rate` |
 
 ### `project_role_assignments` table
 
 Sheet: **Project Role Assign**. Who works on the project in which role.
 
-* assignment_id: Integer — Required, unique; assigned automatically, never changes
-* project_id: Integer — References `projects.project_id`
-* project_role_id: Integer — References `project_roles.project_role_id`; same project
-* employee_id: Integer — References `employees.employee_id`; unique per project role
-* is_active: Boolean — Required, false after deactivation
+| Field | Type | Rules |
+|---|---|---|
+| `assignment_id` | Integer | Required, unique; assigned automatically, never changes |
+| `project_id` | Integer | References `projects.project_id` |
+| `project_role_id` | Integer | References `project_roles.project_role_id`; same project |
+| `employee_id` | Integer | References `employees.employee_id`; unique per project role |
+| `is_active` | Boolean | Required, false after deactivation |
 
 ### `project_contacts` table
 
 Project sponsor and invoice recipient at the customer.
 
-* contact_id: Integer — Required, unique; assigned automatically, never changes
-* project_id: Integer — References `projects.project_id`
-* name: String — Required
-* email: String — Required; valid email format
-* phone: String — Optional
-* is_sponsor: Boolean — Exactly one sponsor per project
-* is_invoice_recipient: Boolean — Exactly one invoice recipient per project
+| Field | Type | Rules |
+|---|---|---|
+| `contact_id` | Integer | Required, unique; assigned automatically, never changes |
+| `project_id` | Integer | References `projects.project_id` |
+| `name` | String | Required |
+| `email` | String | Required; valid email format |
+| `phone` | String | Optional |
+| `is_sponsor` | Boolean | Exactly one sponsor per project |
+| `is_invoice_recipient` | Boolean | Exactly one invoice recipient per project |
 
 ---
 

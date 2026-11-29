@@ -139,16 +139,18 @@
 
 Sheet: **Employees**.
 
-* employee_id: Integer — Required, unique; assigned automatically, never changes
-* name: String — Required
-* title: String — Optional
-* email: String — Required; unique; valid email format
-* is_active: Boolean — Required, false after deactivation
-* username: String — Required; unique
-* password_hash: String — Required; hashed, never stored in plain text
-* must_change_password: Boolean — True for a temporary password ([Feature 1](feature-01-user-authorization.md))
-* access_role: String — `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`
-* type: String — `EMPLOYEE` / `CONTRACTOR`
+| Field | Type | Rules |
+|---|---|---|
+| `employee_id` | Integer | Required, unique; assigned automatically, never changes |
+| `name` | String | Required |
+| `title` | String | Optional |
+| `email` | String | Required; unique; valid email format |
+| `is_active` | Boolean | Required, false after deactivation |
+| `username` | String | Required; unique |
+| `password_hash` | String | Required; hashed, never stored in plain text |
+| `must_change_password` | Boolean | True for a temporary password ([Feature 1](feature-01-user-authorization.md)) |
+| `access_role` | String | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER` |
+| `type` | String | `EMPLOYEE` / `CONTRACTOR` |
 
 ---
 

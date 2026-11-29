@@ -136,23 +136,27 @@
 
 Feeds the **Inline Item** rows of type *expenses*.
 
-* expense_id: Integer — Required, unique; assigned automatically, never changes
-* project_id: Integer — References `projects.project_id`; project must be `ACTIVE`
-* date: Date — Required
-* description: String — Required
-* quantity: Decimal — Required; > 0
-* unit_amount: Decimal — Required
-* total: Decimal — `quantity` × `unit_amount`
-* billable: Boolean — Not-billable expenses are never invoiced
-* status: String — `ENTERED` / `INVOICED`
-* line_item_id: Integer — References `invoice_line_items.line_item_id`; set when invoiced
-* entered_by: Integer — References `employees.employee_id`
+| Field | Type | Rules |
+|---|---|---|
+| `expense_id` | Integer | Required, unique; assigned automatically, never changes |
+| `project_id` | Integer | References `projects.project_id`; project must be `ACTIVE` |
+| `date` | Date | Required |
+| `description` | String | Required |
+| `quantity` | Decimal | Required; > 0 |
+| `unit_amount` | Decimal | Required |
+| `total` | Decimal | `quantity` × `unit_amount` |
+| `billable` | Boolean | Not-billable expenses are never invoiced |
+| `status` | String | `ENTERED` / `INVOICED` |
+| `line_item_id` | Integer | References `invoice_line_items.line_item_id`; set when invoiced |
+| `entered_by` | Integer | References `employees.employee_id` |
 
 ### `receipts` table
 
-* receipt_id: Integer — Required, unique; assigned automatically, never changes
-* expense_id: Integer — References `expenses.expense_id`
-* file: String — Stored file reference (PDF or image)
+| Field | Type | Rules |
+|---|---|---|
+| `receipt_id` | Integer | Required, unique; assigned automatically, never changes |
+| `expense_id` | Integer | References `expenses.expense_id` |
+| `file` | String | Stored file reference (PDF or image) |
 
 ---
 
