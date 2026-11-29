@@ -148,6 +148,7 @@ Sheet: **Employees**.
 | `status` | ENUM | `ACTIVE` / `INACTIVE`; deactivate, never delete once used |
 | `username` | STRING | Required; unique |
 | `passwordHash` | STRING | Required; hashed, never stored in plain text |
+| `mustChangePassword` | BOOLEAN | True for a temporary password ([Feature 1](feature-01-user-authorization.md)) |
 | `accessRole` | ENUM | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER` |
 | `type` | ENUM | `EMPLOYEE` / `CONTRACTOR` |
 

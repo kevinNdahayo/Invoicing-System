@@ -139,7 +139,16 @@
 
 ## Data Model Requirements
 
-Updates `invoices.status` (owned by [Feature 10](feature-10-invoice-maintenance.md)).
+### `invoices` table
+
+Owned by [Feature 10](feature-10-invoice-maintenance.md). Fields this feature changes:
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing invoice |
+| `status` | ENUM | `PENDING` → `APPROVED` (project manager or `OWNER`) → `INVOICED` (after a successful send); locked once `INVOICED` |
+| `approvedBy` | INTEGER FK | References `employees.id` |
+| `approvedAt` | DATETIME | Set on approval |
 
 ### `invoice_sends` table
 

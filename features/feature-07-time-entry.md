@@ -160,6 +160,8 @@ Sheet: **Project Timeline** (time entries). Project, role, rate and person come 
 | `description` | STRING | Optional task information |
 | `status` | ENUM | `ENTERED` / `APPROVED` / `DENIED` / `INVOICED` |
 | `denialReason` | STRING | Required when `DENIED` |
+| `approvedBy` | INTEGER FK | → `employees.id`; set by [Feature 8](feature-08-time-review-approval.md) |
+| `approvedAt` | DATETIME | Set by [Feature 8](feature-08-time-review-approval.md) |
 | `invoicedItemId` | INTEGER FK | → `invoice_line_items.id`; set when invoiced |
 
 ---

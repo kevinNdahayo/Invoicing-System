@@ -139,7 +139,30 @@
 
 ## Data Model Requirements
 
-Updates `project_time.status` and `project_time.denialReason` (owned by [Feature 7](feature-07-time-entry.md)). Approvals, denials and reopens are kept in the entry's history with who and when.
+### `project_time` table
+
+Owned by [Feature 7](feature-07-time-entry.md). Fields this feature changes:
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing time entry |
+| `status` | ENUM | `ENTERED` → `APPROVED` or `DENIED`; `APPROVED` → `ENTERED` on reopen; never changed once `INVOICED` |
+| `denialReason` | STRING | Required when `DENIED` |
+| `approvedBy` | INTEGER FK | References `employees.id`; the project manager or `OWNER`; never the entry's own person |
+| `approvedAt` | DATETIME | Set on approval |
+
+### `time_approvals` table
+
+History of every approve, deny and reopen; cannot be edited.
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `projectTimeId` | INTEGER FK | Required, references `project_time.id` |
+| `action` | ENUM | `APPROVE` / `DENY` / `REOPEN` |
+| `reason` | STRING | Required for `DENY` and `REOPEN` |
+| `actedBy` | INTEGER FK | Required, references `employees.id` |
+| `actedAt` | DATETIME | Required |
 
 ---
 
