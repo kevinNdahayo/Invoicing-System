@@ -13,7 +13,7 @@
 
 ### US-1.1: Log in
 
-**As a** an employee or contractor (owner, admin, project manager, or team member)
+**As an** employee or contractor (admin, project manager, or team member)
 **I want to** log in with my username and password
 **So that** I can use the parts of the system my access role allows
 
@@ -33,7 +33,7 @@
 
 ### US-1.3: Role-based access control
 
-**As a** the owner
+**As an** admin
 **I want to** setup, invoicing, and approval functions to be limited to the right access roles
 **So that** people only do the work they are responsible for
 
@@ -43,12 +43,12 @@
 
 ### US-1.4: Project scope
 
-**As a** the owner
+**As an** admin
 **I want to** project managers and team members to only see the projects they are assigned to
 **So that** project and client information is not shown to people who do not need it
 
 **Priority:** P1
-**Independent test:** A team member asking for a project they are not assigned to gets a Not Found Error; the owner sees all projects
+**Independent test:** A team member asking for a project they are not assigned to gets a Not Found Error; an admin sees all projects
 **Acceptance scenarios:** see ### US-1.4 under Gherkin AC
 
 ---
@@ -62,12 +62,12 @@
 - **FR-003**: If login fails, the system MUST show one generic error. It MUST NOT say whether the username or the password was wrong.
 - **FR-004**: When someone logs out, the system MUST end the session so they are no longer authorized on that client.
 - **FR-005**: The system MUST reject log out if nobody is logged in.
-- **FR-006**: Each person MUST have exactly one **access role**: `OWNER`, `ADMIN`, `PROJECT_MANAGER`, or `TEAM_MEMBER`. (The accounting clerk and the office admin are both `ADMIN`.) Contractors are `TEAM_MEMBER`s.
+- **FR-006**: Each person MUST have exactly one **access role**: `ADMIN`, `PROJECT_MANAGER`, or `TEAM_MEMBER`. (The accounting clerk and the office admin are both `ADMIN`.) Contractors are `TEAM_MEMBER`s.
 - **FR-007**: Passwords MUST be stored so they cannot be read back (hashed), and MUST NOT be shown on any screen or in any log.
 - **FR-008**: A person who is deactivated (Feature 4) MUST NOT be able to log in, and any session they have MUST stop working on the next protected action.
 - **FR-009**: The system MUST be usable by many people at the same time from any location (office or remote) over a secure connection.
-- **FR-010**: There MUST be an initial `OWNER` account so the company can log in before anyone else exists.
-- **FR-011**: Only the owner MAY give or remove the `ADMIN` access role.
+- **FR-010**: There MUST be an initial `ADMIN` account so the company can log in before anyone else exists.
+- **FR-011**: Only an `ADMIN` MAY give or remove the `ADMIN` access role.
 
 **Billing roles are separate from access roles**
 
@@ -78,7 +78,7 @@
 
 - **FR-014**: A `TEAM_MEMBER` MUST only see and enter time or expenses for projects they are assigned to.
 - **FR-015**: A `PROJECT_MANAGER` MUST only see, edit, and approve things for projects they manage, plus the projects they are assigned to as a team member.
-- **FR-016**: `OWNER` and `ADMIN` MAY see every customer, project, time entry, expense, and invoice.
+- **FR-016**: `ADMIN` MAY see every customer, project, time entry, expense, and invoice.
 - **FR-017**: If a person asks for a record outside their scope, the system MUST report Not Found (not Not Authorized) so it does not reveal that the record exists.
 
 ---
@@ -86,7 +86,7 @@
 ## Assumptions
 
 - One password per person; username is unique.
-- The first owner account is created by a seed/script, not a sign-up screen.
+- The first admin account is created by a seed/script, not a sign-up screen.
 - Accounts for employees and contractors are created in Feature 4. This feature only logs people in and checks what they are allowed to do.
 - The company holds no personal data beyond username, password, name, title, and work email (the client confirmed there is no SSN or other personal identifying information in the system; payroll is done elsewhere). Reasonable security is enough; there is no regulated data.
 - Password reset/recovery is handled by an `ADMIN` setting a new temporary password in Feature 4.
@@ -102,7 +102,7 @@
 - Access role is not allowed to do the function → `NotAuthorizedError`
 - Team member or project manager asks for a project outside their scope → `NotFoundError`
 - Person is deactivated while logged in → the next protected action returns `NotAuthenticatedError`
-- The only `OWNER` tries to remove their own owner role → `ValidationError` (there must always be at least one active owner)
+- The only `ADMIN` tries to remove their own admin role → `ValidationError` (there must always be at least one active admin)
 
 ---
 
@@ -119,7 +119,7 @@
 
 - A session belongs to one person. It never acts as someone else.
 - Access role and project assignments are read from the stored records at log in and checked again on each protected action.
-- Owner and admin can see everything. Everyone else only sees their own projects.
+- Admin can see everything. Everyone else only sees their own projects.
 
 ---
 
@@ -141,7 +141,7 @@ Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-i
 | `employee_id` | Integer | Existing employee |
 | `username` | String | Required, unique |
 | `password_hash` | String | Required; hash only, never plain text |
-| `access_role` | String | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`; checked on every action |
+| `access_role` | String | `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER`; checked on every action |
 | `is_active` | Boolean | Inactive employees cannot log in |
 | `must_change_password` | Boolean | True for a temporary password; forces a change at next login |
 
@@ -225,10 +225,10 @@ Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-i
 - **Then** the menu includes Enter Time, Enter Expense, and My Timesheet
 - **And** the menu does not include Employee Maintenance, Generate Invoices, or Approve Time
 
-#### Scenario: Only the owner can grant the admin role
+#### Scenario: Only an admin can grant the admin role
 
-- **Given** an `ADMIN` is logged in
-- **When** the admin tries to give another person the "ADMIN" role
+- **Given** a `PROJECT_MANAGER` is logged in
+- **When** the project manager tries to give another person the "ADMIN" role
 - **Then** the system returns `NotAuthorizedError`
 
 ### US-1.4 — Project scope
@@ -246,9 +246,9 @@ Owned by [Feature 4](feature-04-employee-maintenance.md). Fields used for sign-i
 - **When** "cole" tries to approve time on "P-1003-C"
 - **Then** the system returns `NotAuthorizedError`
 
-#### Scenario: Owner can access every project
+#### Scenario: Admin can access every project
 
-- **Given** a person is logged in with access role "OWNER"
+- **Given** a person is logged in with access role "ADMIN"
 - **And** projects exist for several customers
-- **When** the owner lists projects
+- **When** the admin lists projects
 - **Then** projects for every customer are returned

@@ -33,7 +33,7 @@
 
 ### US-13.3: Get a warning when a project goes over budget
 
-**As a** project manager or owner
+**As a** project manager or admin
 **I want to** be warned when a project's spent amount passes its budget
 **So that** we talk to the customer before the invoice, not after
 
@@ -43,7 +43,7 @@
 
 ### US-13.4: See every budget change
 
-**As a** project manager or owner
+**As a** project manager or admin
 **I want to** see the history of the revised budget with who and when
 **So that** we can explain changes to the customer
 
@@ -67,14 +67,14 @@
 **Warnings**
 
 - **FR-005**: A project MUST show a status flag: **On budget** (spent ≤ revised budget), **Over budget** (spent > revised budget), **Tell customer** (spent ≥ 110% of revised budget), and **Serious** (spent ≥ 150% of revised budget).
-- **FR-006**: The client's rule: a change of around 10% is told to the customer; a change of 50% or 100% is a surprise and must never happen. The 110% and 150% thresholds MUST be settings an `OWNER` or `ADMIN` can change.
-- **FR-007**: When a project first reaches **Over budget**, **Tell customer**, or **Serious** the project manager and owner MUST be notified by email once for that level.
+- **FR-006**: The client's rule: a change of around 10% is told to the customer; a change of 50% or 100% is a surprise and must never happen. The 110% and 150% thresholds MUST be settings an `ADMIN` can change.
+- **FR-007**: When a project first reaches **Over budget**, **Tell customer**, or **Serious** the project manager and admin MUST be notified by email once for that level.
 - **FR-008**: Before a project's revised budget is raised the system MUST show the percent change from the initial budget.
 
 **History and access**
 
 - **FR-009**: Every change to a revised budget MUST be saved with who, when, old value, new value, and an optional reason, and MUST NOT be editable.
-- **FR-010**: A `PROJECT_MANAGER` MAY see the budget view for projects they manage. `OWNER` and `ADMIN` MAY see all. `TEAM_MEMBER`s MUST NOT see budgets or rates.
+- **FR-010**: A `PROJECT_MANAGER` MAY see the budget view for projects they manage. `ADMIN` MAY see all. `TEAM_MEMBER`s MUST NOT see budgets or rates.
 - **FR-011**: The budget view SHOULD be available after every billing cycle; project managers want it every time invoices are produced because "their job is to manage the project".
 
 ---
@@ -109,7 +109,7 @@
 
 ## Data Ownership & Isolation
 
-- Budget views are limited to the project's manager, admin, and owner.
+- Budget views are limited to the project's manager and admin.
 
 ---
 
@@ -173,7 +173,7 @@ This feature stores only budget changes. Spending is read from these tables:
 - **Given** revised budget is 100000
 - **When** total spent reaches 112000
 - **Then** the flag is "Tell customer"
-- **And** the manager and owner are emailed once
+- **And** the manager and admin are emailed once
 
 #### Scenario: Serious at 150%
 

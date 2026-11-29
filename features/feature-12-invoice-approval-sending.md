@@ -23,7 +23,7 @@
 
 ### US-12.2: Send an invoice to the customer
 
-**As a** an admin (accounting clerk)
+**As an** admin (accounting clerk)
 **I want to** email approved invoices to the project's invoice recipient with one button, or print them to mail
 **So that** customers receive them quickly and they do not get lost
 
@@ -33,7 +33,7 @@
 
 ### US-12.3: Send all approved invoices at once
 
-**As a** an admin
+**As an** admin
 **I want to** send every approved invoice in one action
 **So that** billing day takes minutes
 
@@ -43,7 +43,7 @@
 
 ### US-12.4: See what is still waiting
 
-**As a** an admin or owner
+**As an** admin
 **I want to** see invoices waiting for approval and who must approve them
 **So that** nothing is forgotten
 
@@ -53,7 +53,7 @@
 
 ### US-12.5: Resend an invoice
 
-**As a** an admin
+**As an** admin
 **I want to** send an invoiced invoice again, or print another copy
 **So that** customers who lose it can get it again
 
@@ -72,12 +72,12 @@
 - **FR-001**: A project manager MUST see the `PENDING` invoices for projects they manage, with all lines, totals, and the source time and expenses behind them.
 - **FR-002**: Approving an invoice MUST set its status to `APPROVED` and record who and when. The manager is saying "yes, that looks like what we did."
 - **FR-003**: A manager MAY instead **send an invoice back** with a comment. The invoice stays `PENDING` with the comment visible to the admin, who corrects it (Feature 10) or voids and regenerates it. Approval is then asked again.
-- **FR-004**: A project manager MUST NOT approve invoices for projects they do not manage. `OWNER` MAY approve any invoice.
+- **FR-004**: A project manager MUST NOT approve invoices for projects they do not manage. `ADMIN` MAY approve any invoice.
 - **FR-005**: Any later change to an `APPROVED` invoice sets it back to `PENDING` (Feature 10).
 
 **Sending**
 
-- **FR-006**: Only `APPROVED` invoices MAY be sent. Only `ADMIN` and `OWNER` MAY send.
+- **FR-006**: Only `APPROVED` invoices MAY be sent. Only `ADMIN` MAY send.
 - **FR-007**: The normal method is **email**: the system MUST email a PDF of the invoice to the project's **invoice recipient** (Feature 6). The email MUST come from the company address, have a clear subject with invoice number and project, and MAY attach receipts for expense lines.
 - **FR-008**: The system MUST also support **print**: the clerk can download or print the PDF to mail it to the customer's address (customers may prefer paper).
 - **FR-009**: A project with no invoice recipient email MUST NOT be emailed; the clerk is told and can print instead.
@@ -125,7 +125,7 @@
 
 ## Data Ownership & Isolation
 
-- Managers see only their projects' invoices. Admin and owner see all.
+- Managers see only their projects' invoices. Admin sees all.
 - Send history belongs to the invoice and cannot be edited.
 
 ---
@@ -146,7 +146,7 @@ Owned by [Feature 10](feature-10-invoice-maintenance.md). Fields this feature ch
 | Field | Type | Rules |
 |---|---|---|
 | `invoice_id` | Integer | Existing invoice |
-| `status` | String | `PENDING` references `APPROVED` (project manager or `OWNER`) references `INVOICED` (after a successful send); locked once `INVOICED` |
+| `status` | String | `PENDING` → `APPROVED` (project manager or `ADMIN`) → `INVOICED` (after a successful send); locked once `INVOICED` |
 | `approved_by` | Integer | References `employees.employee_id` |
 | `approved_at` | DateTime | Set on approval |
 

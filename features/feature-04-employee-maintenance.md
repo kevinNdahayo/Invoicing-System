@@ -13,7 +13,7 @@
 
 ### US-4.1: Add an employee or contractor
 
-**As a** an owner or admin
+**As an** admin
 **I want to** add a person with name, title, email, username, and access role
 **So that** they can log in and enter their billable hours
 
@@ -23,7 +23,7 @@
 
 ### US-4.2: Edit a person
 
-**As a** an owner or admin
+**As an** admin
 **I want to** edit anyone's information and access role
 **So that** records stay correct
 
@@ -43,7 +43,7 @@
 
 ### US-4.4: Deactivate a person
 
-**As a** an owner or admin
+**As an** admin
 **I want to** deactivate someone who has left or whose contract ended
 **So that** they can no longer log in but their time history is kept
 
@@ -53,7 +53,7 @@
 
 ### US-4.5: Find and list people
 
-**As a** an owner, admin, or project manager
+**As an** admin or project manager
 **I want to** see everyone in one list and filter by employee/contractor and active/inactive
 **So that** I can find who to assign to a project
 
@@ -69,7 +69,7 @@
 
 **Person record**
 
-- **FR-001**: A person MUST have a **name**, a **username** (unique), an **email** address, and an **access role** (`OWNER`, `ADMIN`, `PROJECT_MANAGER`, `TEAM_MEMBER`).
+- **FR-001**: A person MUST have a **name**, a **username** (unique), an **email** address, and an **access role** (`ADMIN`, `PROJECT_MANAGER`, `TEAM_MEMBER`).
 - **FR-002**: A person MUST be marked as **Employee** or **Contractor**. Contractors are not company employees but enter time the same way and so need an account.
 - **FR-003**: A person MAY have a **title** (shown where the person's title is needed).
 - **FR-004**: Every person has a hidden internal **ID** that means nothing and never changes. Time, expenses, and assignments connect to the person by this ID.
@@ -78,7 +78,7 @@
 
 **Editing and profiles**
 
-- **FR-007**: `OWNER` and `ADMIN` MAY edit any person's name, title, email, username, type, and active flag. Only `OWNER` MAY change an access role to or from `ADMIN` or `OWNER`.
+- **FR-007**: `ADMIN` MAY edit any person's name, title, email, username, type, and active flag. Only an `ADMIN` MAY change an access role to or from `ADMIN`.
 - **FR-008**: Each person MAY edit their own name, title, email, and password. They MUST NOT change their own access role, type, username, or active flag.
 - **FR-009**: `ADMIN` MAY set a new temporary password for anyone who forgot theirs.
 - **FR-010**: A project manager MAY see the list of people (to assign them to projects) but MUST NOT edit them.
@@ -86,7 +86,7 @@
 **Deactivating**
 
 - **FR-011**: A person MUST NOT be deleted once they have entered time, expenses, or been assigned to a project. They MAY be deactivated instead.
-- **FR-012**: A person who never entered anything MAY be deleted by an `OWNER` or `ADMIN`.
+- **FR-012**: A person who never entered anything MAY be deleted by an `ADMIN`.
 - **FR-013**: A deactivated person MUST NOT log in, receive reminders (Feature 14), or appear in the list of people for new assignments. Their historical time, expenses, and invoice lines MUST remain.
 - **FR-014**: When a person is deactivated the system MUST show any open (pending or active) project assignments and warn that the project manager must assign someone else.
 
@@ -97,7 +97,7 @@
 - A contractor has an account and enters hours the same as an employee; the system only needs to know which they are (client: "I might want to know when we enter the people who are contracted versus employees").
 - Employees are salaried, so there is no pay rate for people. Billing rates belong to billing roles on projects, not to people.
 - A person has one email; reminders and invoice-approval notices go to it.
-- The owner appoints admins (the accounting clerk / office admin). The owner is the person who assigns the accounting role.
+- An admin appoints other admins (the accounting clerk / office admin).
 
 ---
 
@@ -106,8 +106,8 @@
 - Duplicate username → `DuplicateError`
 - Invalid email → `ValidationError`
 - Person with time entries is deleted → `ConflictError` (deactivate instead)
-- Admin tries to make someone `OWNER` → `NotAuthorizedError`
-- Last active owner is deactivated → `ValidationError`
+- Project manager tries to make someone `ADMIN` → `NotAuthorizedError`
+- Last active admin is deactivated → `ValidationError`
 - Person tries to change their own access role → `NotAuthorizedError`
 
 ---
@@ -122,7 +122,7 @@
 
 ## Data Ownership & Isolation
 
-- Personal profile data belongs to the person; owner and admin can also edit it.
+- Personal profile data belongs to the person; admin can also edit it.
 - Project managers can see people's names and titles for assignment only.
 
 ---
@@ -149,7 +149,7 @@ Sheet: **Employees**.
 | `username` | String | Required; unique |
 | `password_hash` | String | Required; hashed, never stored in plain text |
 | `must_change_password` | Boolean | True for a temporary password ([Feature 1](feature-01-user-authorization.md)) |
-| `access_role` | String | `OWNER` / `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER` |
+| `access_role` | String | `ADMIN` / `PROJECT_MANAGER` / `TEAM_MEMBER` |
 | `type` | String | `EMPLOYEE` / `CONTRACTOR` |
 
 ---
@@ -186,10 +186,10 @@ Sheet: **Employees**.
 - **When** the admin changes it to "Senior Programmer"
 - **Then** "Cole" shows title "Senior Programmer"
 
-#### Scenario: Only the owner can make an admin
+#### Scenario: Only an admin can make an admin
 
-- **Given** an admin is logged in
-- **When** the admin sets "Cole" access role to ADMIN
+- **Given** a project manager is logged in
+- **When** the project manager sets "Cole" access role to ADMIN
 - **Then** the system returns `NotAuthorizedError`
 
 ### US-4.3 — Maintain my own profile

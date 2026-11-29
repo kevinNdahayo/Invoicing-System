@@ -33,7 +33,7 @@
 
 ### US-9.3: Enter recurring cloud charges
 
-**As a** an admin (accounting clerk)
+**As an** admin (accounting clerk)
 **I want to** enter cloud service charges for a project every month
 **So that** they are billed monthly as agreed in the contract
 
@@ -61,10 +61,10 @@
 
 - **FR-001**: An **expense** MUST have a **project**, a **date**, a **description**, a **quantity** (default 1; could be more than one of the same thing), a **unit amount**, and a **total** (quantity × unit amount, rounded to cents).
 - **FR-002**: An expense MAY have one or more **receipts or documents** attached (image or PDF, up to 10 MB each), because "if somebody asks, we can prove we spent the money". Receipts SHOULD be required for any expense of 25.00 or more (limit set by admin).
-- **FR-003**: An expense MUST be entered on an `ACTIVE` project; the person entering MUST be assigned to the project, or be an `ADMIN` or `OWNER`.
+- **FR-003**: An expense MUST be entered on an `ACTIVE` project; the person entering MUST be assigned to the project, or be an `ADMIN`.
 - **FR-004**: An expense MUST record who entered it and when.
 - **FR-005**: An expense has a **status**: `ENTERED`, `INVOICED`. It MUST NOT be changed or deleted by anyone once `INVOICED`.
-- **FR-006**: An expense is **billable** by default. It MAY be marked **not billable** by the project manager, admin, or owner with a reason; a not-billable expense is never put on an invoice.
+- **FR-006**: An expense is **billable** by default. It MAY be marked **not billable** by the project manager or admin with a reason; a not-billable expense is never put on an invoice.
 
 **Billing rules**
 
@@ -81,7 +81,7 @@
 
 - **FR-012**: A `TEAM_MEMBER` or `PROJECT_MANAGER` MAY enter expenses on their own projects and change their own until invoiced.
 - **FR-013**: `ADMIN` MAY enter or correct expenses on any project (the accounting clerk may enter expenses they paid, for example cloud services).
-- **FR-014**: `OWNER` MAY do anything.
+- **FR-014**: `ADMIN` MAY do anything with expenses.
 
 ---
 
@@ -118,7 +118,7 @@
 
 ## Data Ownership & Isolation
 
-- An expense belongs to one project. People only see expenses for their own projects; admin and owner see all.
+- An expense belongs to one project. People only see expenses for their own projects; admin sees all.
 - Receipts are visible only to people who can see the expense.
 
 ---

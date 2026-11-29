@@ -83,7 +83,7 @@
 - **FR-009**: A person MAY enter time for any date from the project start date up to today. Future dates MUST be rejected.
 - **FR-010**: The system SHOULD make entry fast: preselect the person's most recently used project and role, and let several entries be added for one day on one screen.
 - **FR-011**: A contractor MUST be able to enter time exactly like an employee.
-- **FR-012**: A person MUST NOT enter, view, or change another person's time. `OWNER` and `ADMIN` MAY enter or correct time on behalf of someone (for example for someone on leave); such entries record who entered them.
+- **FR-012**: A person MUST NOT enter, view, or change another person's time. `ADMIN` MAY enter or correct time on behalf of someone (for example for someone on leave); such entries record who entered them.
 
 **Changing entries**
 
@@ -133,7 +133,7 @@
 
 ## Data Ownership & Isolation
 
-- A time entry belongs to one person. Only they (and owner/admin on their behalf) can add or change it.
+- A time entry belongs to one person. Only they (and admin on their behalf) can add or change it.
 - The project manager of the project can review it but not edit hours.
 
 ---

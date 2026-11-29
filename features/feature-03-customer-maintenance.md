@@ -13,7 +13,7 @@
 
 ### US-3.1: Add a customer
 
-**As a** an owner or admin
+**As an** admin
 **I want to** add a customer with its name, address, main contact, and payment terms
 **So that** we can set up projects and send invoices to them
 
@@ -23,7 +23,7 @@
 
 ### US-3.2: Edit a customer
 
-**As a** an owner or admin
+**As an** admin
 **I want to** edit a customer's details and payment terms
 **So that** invoices use correct and current information
 
@@ -33,7 +33,7 @@
 
 ### US-3.3: Find and list customers
 
-**As a** an owner, admin, or project manager
+**As an** admin or project manager
 **I want to** see all customers in one searchable list
 **So that** I can find the one I need quickly
 
@@ -43,7 +43,7 @@
 
 ### US-3.4: Set the customer's standard roles and rates
 
-**As a** an owner or admin
+**As an** admin
 **I want to** record the billing roles and hourly rates agreed in the customer's contract
 **So that** new projects for this customer start with the agreed rates
 
@@ -53,7 +53,7 @@
 
 ### US-3.5: Deactivate a customer
 
-**As a** an owner or admin
+**As an** admin
 **I want to** deactivate a customer we no longer work with
 **So that** it stops showing in lists but its history is kept
 
@@ -88,7 +88,7 @@
 
 - **FR-012**: A customer MUST NOT be deleted once it has a project. It MAY be deactivated instead. A deactivated customer MUST be hidden from default lists and MUST NOT get new projects, but all history stays and can still be viewed.
 - **FR-013**: A customer with no projects MAY be deleted.
-- **FR-014**: Only `OWNER` and `ADMIN` MAY add, edit, deactivate, or delete customers. `PROJECT_MANAGER`s MAY view customers.
+- **FR-014**: Only `ADMIN` MAY add, edit, deactivate, or delete customers. `PROJECT_MANAGER`s MAY view customers.
 - **FR-015**: `TEAM_MEMBER`s MUST NOT see the customer list; they only see the customer name on the projects they are assigned to.
 
 ---
@@ -125,7 +125,7 @@
 ## Data Ownership & Isolation
 
 - Customer records are company-wide.
-- Owner and admin can edit them. Project managers can only view.
+- Admin can edit them. Project managers can only view.
 
 ---
 

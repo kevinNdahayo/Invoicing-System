@@ -33,7 +33,7 @@
 
 ### US-14.3: Set the reminder schedule
 
-**As a** an admin or owner
+**As an** admin
 **I want to** set what time the reminders are sent and which days count
 **So that** reminders arrive when they are useful
 
@@ -62,7 +62,7 @@
 
 **Settings**
 
-- **FR-008**: The reminder time, the days included, and an optional list of company holidays MUST be settings that an `ADMIN` or `OWNER` can change. On a company holiday no reminders are sent.
+- **FR-008**: The reminder time, the days included, and an optional list of company holidays MUST be settings that an `ADMIN` can change. On a company holiday no reminders are sent.
 - **FR-009**: The system MUST record each reminder sent (person, date missing, time sent) and MUST NOT send the same reminder twice for the same missing day within one day.
 
 ---

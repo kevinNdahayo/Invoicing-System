@@ -13,7 +13,7 @@
 
 ### US-11.1: See what is ready to invoice
 
-**As a** an admin (accounting clerk) or owner
+**As an** admin (accounting clerk)
 **I want to** see for a billing period which projects have approved time and expenses ready, and which still have time waiting
 **So that** I know what can be invoiced and what is still held up
 
@@ -23,7 +23,7 @@
 
 ### US-11.2: Generate invoices for a period
 
-**As a** an admin or owner
+**As an** admin
 **I want to** press one button to create an invoice for every project that is ready
 **So that** I do not build invoices by hand
 
@@ -33,7 +33,7 @@
 
 ### US-11.3: Services summarized by role
 
-**As a** an admin or owner
+**As an** admin
 **I want to** have time summarized into one line per billing role for the period instead of one line per day
 **So that** invoices are short and the customer is not shown who did what
 
@@ -43,7 +43,7 @@
 
 ### US-11.4: Include expenses
 
-**As a** an admin or owner
+**As an** admin
 **I want to** put the project's billable expenses on the invoice as separate lines
 **So that** the customer repays money we spent for them
 
@@ -53,7 +53,7 @@
 
 ### US-11.5: Generate an invoice for one project
 
-**As a** an admin or owner
+**As an** admin
 **I want to** generate (or regenerate) an invoice for just one project
 **So that** I can handle a project that ends or bills on a different schedule
 
@@ -106,7 +106,7 @@
 
 **Process rules**
 
-- **FR-023**: Only `ADMIN` and `OWNER` MAY generate invoices.
+- **FR-023**: Only `ADMIN` MAY generate invoices.
 - **FR-024**: The **ready list** MUST show, per project: approved hours and amount, billable expenses, and a warning with the number of `ENTERED` hours still waiting for approval and the project manager responsible, so the clerk knows who to ask. Waiting time MUST NOT block generation.
 - **FR-025**: Generate-all MUST create every ready invoice in one action and report how many were created, their total, and any projects skipped (with the reason). A failure on one project MUST NOT stop the rest.
 - **FR-026**: If a project has no invoice recipient email the invoice is still created, but the project is flagged because it cannot be sent (Feature 12).
@@ -147,7 +147,7 @@
 
 ## Data Ownership & Isolation
 
-- Only admin and owner generate invoices.
+- Only admins generate invoices.
 - Generated invoices belong to their customer and project.
 
 ---

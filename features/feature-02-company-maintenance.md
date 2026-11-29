@@ -13,7 +13,7 @@
 
 ### US-2.1: Set up our company information
 
-**As a** an owner or admin
+**As an** admin
 **I want to** enter our company name, address, website, phone, and email
 **So that** they print correctly on every invoice
 
@@ -23,7 +23,7 @@
 
 ### US-2.2: Set up how customers pay us (remit-to)
 
-**As a** an owner or admin
+**As an** admin
 **I want to** enter the address for checks and the bank details for wire transfers
 **So that** every invoice tells the customer how to pay
 
@@ -33,7 +33,7 @@
 
 ### US-2.3: Edit company information
 
-**As a** an owner or admin
+**As an** admin
 **I want to** change any of this information later
 **So that** new invoices use the current details
 
@@ -50,9 +50,9 @@
 - **FR-001**: There MUST be exactly one company record (our company).
 - **FR-002**: The company record MUST have a **name** and a **mailing address** (street, city, state, zip). It MAY have a **website**, a **phone number**, and an **email address** to print on invoices.
 - **FR-003**: The company record MUST have **remit-to** information: a **check address** (where to mail a check) and **wire information** (bank name, routing number, and account number). At least one of the two MUST be filled in.
-- **FR-004**: Bank account numbers MUST be shown in full only to `OWNER` and `ADMIN` and on invoices; they MUST be hidden (e.g. last 4 digits only) on any other screen.
+- **FR-004**: Bank account numbers MUST be shown in full only to `ADMIN` and on invoices; they MUST be hidden (e.g. last 4 digits only) on any other screen.
 - **FR-005**: Missing required data or a badly formatted email, phone, routing number (9 digits), or zip MUST give a validation error and nothing is saved.
-- **FR-006**: Only the `OWNER` and `ADMIN` MAY view or edit company information.
+- **FR-006**: Only `ADMIN` MAY view or edit company information.
 - **FR-007**: An invoice MUST copy the company name, address, contact details, and remit-to information at the moment it is created, so later edits MUST NOT change invoices that were already created (see Feature 11).
 
 ---
@@ -87,7 +87,7 @@
 ## Data Ownership & Isolation
 
 - There is one company record, shared by the whole system.
-- Only owner and admin can see or edit it.
+- Only admin can see or edit it.
 
 ---
 
@@ -117,7 +117,7 @@ Sheet: **Company**.
 | `check_address` | String | Billing info (remit-to): where to mail a check |
 | `bank_name` | String | Billing info (remit-to): wire |
 | `routing_number` | String | Billing info (remit-to): 9 digits |
-| `account_number` | String | Billing info (remit-to); shown in full only to OWNER/ADMIN and on invoices |
+| `account_number` | String | Billing info (remit-to); shown in full only to ADMIN and on invoices |
 
 ---
 

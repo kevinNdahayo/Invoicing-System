@@ -13,7 +13,7 @@
 
 ### US-10.1: Find and view invoices
 
-**As a** an owner, admin, or project manager
+**As an** admin or project manager
 **I want to** search invoices by number, customer, project, status, and date and open one
 **So that** I can answer any question about what we billed
 
@@ -23,7 +23,7 @@
 
 ### US-10.2: Edit a pending invoice
 
-**As a** an admin or owner
+**As an** admin
 **I want to** change description, quantity, rate, terms, and lines on an invoice that is not yet invoiced
 **So that** the invoice is right before it goes to the customer
 
@@ -33,7 +33,7 @@
 
 ### US-10.3: Add a manual line or a credit
 
-**As a** an admin or owner
+**As an** admin
 **I want to** add a line (including a negative amount) to an invoice that is not yet invoiced
 **So that** I can give a discount, refund, or write off hours
 
@@ -43,7 +43,7 @@
 
 ### US-10.4: Remove a line or void an invoice
 
-**As a** an admin or owner
+**As an** admin
 **I want to** remove a line or void a whole invoice that is not yet invoiced
 **So that** the underlying time and expenses become available to invoice again
 
@@ -53,7 +53,7 @@
 
 ### US-10.5: Correct an invoiced invoice with a credit
 
-**As a** an admin or owner
+**As an** admin
 **I want to** credit amounts on a later invoice when an invoiced invoice was wrong
 **So that** accounting history is never changed
 
@@ -78,22 +78,22 @@
 **Lines**
 
 - **FR-006**: An **invoice line** has a **type** (`SERVICE` or `EXPENSE`), a **date** (or period for services), a **description**, a **quantity**, a **rate**, and a **total** = quantity × rate (rounded to cents). One structure covers both: for services the quantity is hours, for expenses it is a count (usually 1).
-- **FR-007**: A line total MAY be negative (credit, refund, or discount). The invoice total MAY NOT be negative; if it would be, the system MUST warn and require an admin or owner to confirm.
+- **FR-007**: A line total MAY be negative (credit, refund, or discount). The invoice total MAY NOT be negative; if it would be, the system MUST warn and require an admin to confirm.
 - **FR-008**: Lines created from time or expenses keep a link to those source entries so it is always possible to see which time and expenses are behind a line.
 
 **Editing**
 
 - **FR-009**: An invoice MAY only be edited while it is `PENDING` or `APPROVED`. Editing an `APPROVED` invoice MUST set it back to `PENDING` so the manager approves again.
-- **FR-010**: An admin or owner MAY change: payment terms (the due date recalculates), the description, quantity and rate of a line, and MAY add or remove lines.
+- **FR-010**: An admin MAY change: payment terms (the due date recalculates), the description, quantity and rate of a line, and MAY add or remove lines.
 - **FR-011**: Changing a quantity or rate on a line created from time MUST be recorded (who, when, old and new value, reason) and the source time entries are left unchanged.
 - **FR-012**: An `INVOICED` invoice is **locked**: nothing on it MAY be changed or deleted by anyone. This is an accounting rule — history is never rewritten.
 
 **Credits and voiding**
 
 - **FR-013**: A mistake or discount on an `INVOICED` invoice MUST be fixed by a **credit line** (negative amount) on a later invoice for the same project, with a description that refers to the original invoice number.
-- **FR-014**: A `PENDING` or `APPROVED` invoice MAY be **voided** by an admin or owner with a reason. Voiding MUST release its time entries back to `APPROVED` and its expenses back to `ENTERED` so they can be invoiced again. A voided invoice number MUST stay in the list as `VOID`; numbers are not reused.
+- **FR-014**: A `PENDING` or `APPROVED` invoice MAY be **voided** by an admin with a reason. Voiding MUST release its time entries back to `APPROVED` and its expenses back to `ENTERED` so they can be invoiced again. A voided invoice number MUST stay in the list as `VOID`; numbers are not reused.
 - **FR-015**: A removed line MUST also release its source time or expenses.
-- **FR-016**: If the customer is unhappy with the hours, the client wants a way to put a **negative charge** on the service lines; the owner MAY also bill a customer nothing for a project by giving a discount line equal to the total.
+- **FR-016**: If the customer is unhappy with the hours, the client wants a way to put a **negative charge** on the service lines; an admin MAY also bill a customer nothing for a project by giving a discount line equal to the total.
 
 **Viewing and printing**
 
@@ -137,7 +137,7 @@
 ## Data Ownership & Isolation
 
 - Invoices belong to the customer and project they were created for.
-- Admin and owner can see and edit all. Project managers only see their own projects' invoices.
+- Admin can see and edit all. Project managers only see their own projects' invoices.
 
 ---
 

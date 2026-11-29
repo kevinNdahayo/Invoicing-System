@@ -13,7 +13,7 @@
 
 ### US-6.1: Add a project
 
-**As a** project manager (or admin/owner)
+**As a** project manager (or admin)
 **I want to** set up a project for a customer with a name, description, dates, and budget
 **So that** time can be entered and invoices can be created for it
 
@@ -73,7 +73,7 @@
 
 ### US-6.7: Find and list projects
 
-**As a** an owner, admin, project manager, or team member
+**As an** admin, project manager, or team member
 **I want to** see the projects I am allowed to see, filtered by customer and status
 **So that** I can find the one I need
 
@@ -93,7 +93,7 @@
 - **FR-002**: Several projects MAY exist for one customer at the same time, each with different people and contacts.
 - **FR-003**: A project MUST have a **start date**. It MUST have an **estimated end date** that MAY change later and MUST NOT be earlier than the start date.
 - **FR-004**: A project MUST have an **initial budget** (dollars, 0 or more, 2 decimals). The initial budget MUST NOT change after the project is saved. A **revised budget** MAY be changed any time; it starts equal to the initial budget.
-- **FR-005**: Every project MUST have a **project manager** (a person with access role `PROJECT_MANAGER`, `ADMIN`, or `OWNER`).
+- **FR-005**: Every project MUST have a **project manager** (a person with access role `PROJECT_MANAGER` or `ADMIN`).
 - **FR-006**: A project MUST have a **billing period** setting: every 2 weeks (default), weekly, or monthly. This is used by invoice generation (Feature 11).
 - **FR-007**: A project has a **status**: `PENDING`, `ACTIVE`, or `CLOSED`. A new project starts `PENDING`.
 - **FR-008**: Every project has a hidden internal **ID** that never changes, and a readable **project code** (e.g. `1001-A`: customer number plus a letter or sequence) that is unique and shown on screens and invoices.
@@ -126,13 +126,13 @@
 
 - **FR-024**: Time and expenses MAY only be entered on an `ACTIVE` project. A `PENDING` project is set up but not live yet; a `CLOSED` project accepts nothing new.
 - **FR-025**: A project MAY be activated only if it has a customer (unless internal), at least one project role, at least one assignment, and an invoice recipient (billable projects).
-- **FR-026**: A project MAY be closed at any time by its project manager, an admin, or the owner, but the system MUST warn if there is time or expenses that are not yet invoiced. Those can still be reviewed and invoiced after closing (Features 8, 11).
-- **FR-027**: A `CLOSED` project MAY be re-opened by an `ADMIN` or `OWNER`.
+- **FR-026**: A project MAY be closed at any time by its project manager or an admin, but the system MUST warn if there is time or expenses that are not yet invoiced. Those can still be reviewed and invoiced after closing (Features 8, 11).
+- **FR-027**: A `CLOSED` project MAY be re-opened by an `ADMIN`.
 
 **Who can do what**
 
-- **FR-028**: Any `PROJECT_MANAGER`, `ADMIN`, or `OWNER` MAY add a project. The manager adds the project roles and assignments.
-- **FR-029**: Only the project's manager, `ADMIN`, or `OWNER` MAY edit it. Team members MAY view only the projects they are assigned to (without budget or rates).
+- **FR-028**: Any `PROJECT_MANAGER` or `ADMIN` MAY add a project. The manager adds the project roles and assignments.
+- **FR-029**: Only the project's manager or `ADMIN` MAY edit it. Team members MAY view only the projects they are assigned to (without budget or rates).
 - **FR-030**: A project MUST NOT be deleted once it has time, expenses, or invoices; a project with none MAY be deleted while `PENDING`.
 
 ---
@@ -172,7 +172,7 @@
 ## Data Ownership & Isolation
 
 - A project belongs to one customer and one project manager.
-- Only that manager, admin, and owner can edit it. Team members only see projects they are assigned to.
+- Only that manager and admin can edit it. Team members only see projects they are assigned to.
 
 ---
 

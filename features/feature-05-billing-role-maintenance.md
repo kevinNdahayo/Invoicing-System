@@ -13,7 +13,7 @@
 
 ### US-5.1: Add a billing role
 
-**As a** an owner or admin
+**As an** admin
 **I want to** add a billing role with a name and a standard hourly rate
 **So that** projects can use it and bill at that rate
 
@@ -23,7 +23,7 @@
 
 ### US-5.2: Edit a billing role
 
-**As a** an owner or admin
+**As an** admin
 **I want to** change a role's name, description, or standard rate
 **So that** future projects start from current rates
 
@@ -33,7 +33,7 @@
 
 ### US-5.3: Retire a billing role
 
-**As a** an owner or admin
+**As an** admin
 **I want to** retire a role we no longer use
 **So that** nobody picks it for new projects but old invoices stay correct
 
@@ -53,7 +53,7 @@
 - **FR-004**: The standard rate is only a starting point. Changing it MUST NOT change rates already on customers, projects, or invoices.
 - **FR-005**: A billing role MUST NOT be deleted once it is used by a customer, project, or invoice. It MAY be retired. A retired role MUST NOT be offered for new project roles but MUST still display on existing records.
 - **FR-006**: A billing role that was never used MAY be deleted.
-- **FR-007**: Roles are maintained once for the whole company (the client: anything done one time, the admin does). Only `OWNER` and `ADMIN` MAY add, edit, retire, or delete roles. Project managers MAY view roles.
+- **FR-007**: Roles are maintained once for the whole company (the client: anything done one time, the admin does). Only `ADMIN` MAY add, edit, retire, or delete roles. Project managers MAY view roles.
 - **FR-008**: A project manager MAY ask for a role that does not exist yet; the `ADMIN` adds it and the rate is agreed with the customer when the project is set up (Feature 6).
 
 ---
@@ -84,7 +84,7 @@
 
 ## Data Ownership & Isolation
 
-- Billing roles are company-wide and maintained by owner and admin.
+- Billing roles are company-wide and maintained by admin.
 
 ---
 

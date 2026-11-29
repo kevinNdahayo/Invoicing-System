@@ -79,12 +79,12 @@
 - **FR-005**: A project manager MAY approve many entries in one action (for a person, a project, or a date range).
 - **FR-006**: Denying an entry MUST require a **reason**, set its status to `DENIED`, and notify the person by email and on their timesheet.
 - **FR-007**: Only `APPROVED` time MAY be used to create invoice lines (Feature 11).
-- **FR-008**: A project manager MUST NOT approve their own time. Their time MUST be approved by the `OWNER`.
-- **FR-009**: A project manager MAY only approve or deny time on projects they manage. `OWNER` MAY approve or deny time on any project (the owner can cover for an absent manager). `ADMIN` MAY view the review list and the missing-time list but MUST NOT approve unless also the manager of that project.
+- **FR-008**: A project manager MUST NOT approve their own time. Their time MUST be approved by an `ADMIN`.
+- **FR-009**: A project manager MAY only approve or deny time on projects they manage. `ADMIN` MAY approve or deny time on any project (the admin can cover for an absent manager) and MAY view the review list and the missing-time list.
 
 **Reopening**
 
-- **FR-010**: A project manager (or `OWNER`) MAY reopen an `APPROVED` entry that is not `INVOICED`. It MUST return to `ENTERED` with a recorded reason and the person is notified. If the entry is already on a pending invoice, the system MUST warn that the invoice line will be recalculated or the invoice voided (Feature 10).
+- **FR-010**: A project manager (or `ADMIN`) MAY reopen an `APPROVED` entry that is not `INVOICED`. It MUST return to `ENTERED` with a recorded reason and the person is notified. If the entry is already on a pending invoice, the system MUST warn that the invoice line will be recalculated or the invoice voided (Feature 10).
 - **FR-011**: An `INVOICED` entry MUST NOT be reopened by anyone. Corrections are made as credits on a later invoice.
 
 **Missing time**
@@ -98,7 +98,7 @@
 ## Assumptions
 
 - The client said the project manager reviews and approves time and is responsible for getting missing time entered. The accounting clerk's job starts only once time is approved.
-- Whether the admin may approve time as a backup was not stated; this spec lets only managers and the owner approve ("he can do everything because if somebody's not here").
+- The admin is the backup approver when a manager is away, and approves the managers' own time.
 - Approval is by entry, but entries are usually approved in bulk for the billing period.
 - Billing periods are two weeks by default, but projects can use weekly or monthly billing (Feature 6).
 
@@ -146,9 +146,9 @@ Owned by [Feature 7](feature-07-time-entry.md). Fields this feature changes:
 | Field | Type | Rules |
 |---|---|---|
 | `time_entry_id` | Integer | Existing time entry |
-| `status` | String | `ENTERED` references `APPROVED` or `DENIED`; `APPROVED` references `ENTERED` on reopen; never changed once `INVOICED` |
+| `status` | String | `ENTERED` → `APPROVED` or `DENIED`; `APPROVED` → `ENTERED` on reopen; never changed once `INVOICED` |
 | `denial_reason` | String | Required when `DENIED` |
-| `approved_by` | Integer | References `employees.employee_id`; the project manager or `OWNER`; never the entry's own person |
+| `approved_by` | Integer | References `employees.employee_id`; the project manager or `ADMIN`; never the entry's own person |
 | `approved_at` | DateTime | Set on approval |
 
 ### `time_approvals` table
@@ -193,7 +193,7 @@ History of every approve, deny and reopen; cannot be edited.
 - **Given** the manager has ENTERED time on their own project
 - **When** the manager tries to approve it
 - **Then** the system returns `NotAuthorizedError`
-- **And** only the owner can approve it
+- **And** only an admin can approve it
 
 #### Scenario: Manager cannot approve another manager's project
 
