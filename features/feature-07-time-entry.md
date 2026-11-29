@@ -150,19 +150,17 @@
 
 Sheet: **Project Timeline** (time entries). Project, role, rate and person come from the assignment.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `projectId` | INTEGER FK | → `projects.id` |
-| `projectRoleAssignId` | INTEGER FK | → `project_role_assignments.id`; required |
-| `date` | DATE | Required; not in the future; not before project start |
-| `hours` | DECIMAL(4,2) | > 0 and ≤ 24, quarter-hour steps; ≤ 24 per person per day |
-| `description` | STRING | Optional task information |
-| `status` | ENUM | `ENTERED` / `APPROVED` / `DENIED` / `INVOICED` |
-| `denialReason` | STRING | Required when `DENIED` |
-| `approvedBy` | INTEGER FK | → `employees.id`; set by [Feature 8](feature-08-time-review-approval.md) |
-| `approvedAt` | DATETIME | Set by [Feature 8](feature-08-time-review-approval.md) |
-| `invoicedItemId` | INTEGER FK | → `invoice_line_items.id`; set when invoiced |
+* time_entry_id: Integer — Required, unique; assigned automatically, never changes
+* project_id: Integer — References `projects.project_id`
+* assignment_id: Integer — References `project_role_assignments.assignment_id`; required
+* date: Date — Required; not in the future; not before project start
+* hours: Decimal — > 0 and ≤ 24, quarter-hour steps; ≤ 24 per person per day
+* description: String — Optional task information
+* status: String — `ENTERED` / `APPROVED` / `DENIED` / `INVOICED`
+* denial_reason: String — Required when `DENIED`
+* approved_by: Integer — References `employees.employee_id`; set by [Feature 8](feature-08-time-review-approval.md)
+* approved_at: DateTime — Set by [Feature 8](feature-08-time-review-approval.md)
+* line_item_id: Integer — References `invoice_line_items.line_item_id`; set when invoiced
 
 ---
 

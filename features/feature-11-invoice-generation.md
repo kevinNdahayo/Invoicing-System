@@ -166,41 +166,35 @@ Creates rows in `invoices` and `invoice_line_items` (owned by [Feature 10](featu
 
 ### `invoices` table
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | New invoice; one per project per billing period |
-| `number` | STRING | Next number in sequence (e.g. `INV-000013`) |
-| `date` | DATE | Generation date |
-| `term` | INTEGER | Copied from `customers.billingTerms` |
-| `dueDate` | DATE | `date` + `term` days |
-| `customerId` | INTEGER FK | References `customers.id` |
-| `projectId` | INTEGER FK | References `projects.id`; project not internal |
-| `periodStart` | DATE | Billing period start |
-| `periodEnd` | DATE | Billing period end |
-| `status` | ENUM | Created as `PENDING` |
-| `total` | DECIMAL(12,2) | Sum of line totals |
+* invoice_id: Integer — New invoice; one per project per billing period
+* number: String — Next number in sequence (e.g. `INV-000013`)
+* date: Date — Generation date
+* term: Integer — Copied from `customers.billing_terms`
+* due_date: Date — `date` + `term` days
+* customer_id: Integer — References `customers.customer_id`
+* project_id: Integer — References `projects.project_id`; project not internal
+* period_start: Date — Billing period start
+* period_end: Date — Billing period end
+* status: String — Created as `PENDING`
+* total: Decimal — Sum of line totals
 
 ### `invoice_line_items` table
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | New line |
-| `invoiceId` | INTEGER FK | References `invoices.id` |
-| `type` | ENUM | `SERVICE` (one per project role) or `EXPENSE` (one per expense) |
-| `date` | DATE | Period end (service) or expense date |
-| `description` | STRING | Role name (service) or expense description |
-| `quantity` | DECIMAL(10,2) | Sum of approved hours (service) or expense quantity |
-| `rate` | DECIMAL(10,2) | `project_roles.rate` (service) or `expenses.unitAmount` |
-| `total` | DECIMAL(12,2) | `quantity` × `rate` |
+* line_item_id: Integer — New line
+* invoice_id: Integer — References `invoices.invoice_id`
+* type: String — `SERVICE` (one per project role) or `EXPENSE` (one per expense)
+* date: Date — Period end (service) or expense date
+* description: String — Role name (service) or expense description
+* quantity: Decimal — Sum of approved hours (service) or expense quantity
+* rate: Decimal — `project_roles.rate` (service) or `expenses.unit_amount`
+* total: Decimal — `quantity` × `rate`
 
 ### `project_time` and `expenses` tables
 
 Owned by [Feature 7](feature-07-time-entry.md) and [Feature 9](feature-09-expense-entry.md). Fields this feature sets:
 
-| Field | Type | Rules |
-|---|---|---|
-| `invoicedItemId` | INTEGER FK | References `invoice_line_items.id`; only `APPROVED` time and billable `ENTERED` expenses, dated on or before `periodEnd` |
-| `status` | ENUM | Becomes `INVOICED` when the invoice is sent ([Feature 12](feature-12-invoice-approval-sending.md)) |
+* line_item_id: Integer — References `invoice_line_items.line_item_id`; only `APPROVED` time and billable `ENTERED` expenses, dated on or before `period_end`
+* status: String — Becomes `INVOICED` when the invoice is sent ([Feature 12](feature-12-invoice-approval-sending.md))
 
 ---
 

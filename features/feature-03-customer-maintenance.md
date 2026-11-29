@@ -142,27 +142,26 @@
 
 Sheet: **Customers**.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `name` | STRING | Required |
-| `address` | STRING | Required; mailing address |
-| `number` | INTEGER | Customer number; unique; assigned 1001, 1002, ...; printed on invoices |
-| `mainContactName` | STRING | Required (main contact) |
-| `mainContactEmail` | STRING | Required (main contact); valid email format |
-| `mainContactPhone` | STRING | Optional (main contact) |
-| `billingTerms` | INTEGER | Required; 15 or 30 (days) |
-| `status` | ENUM | `ACTIVE` / `INACTIVE` |
+* customer_id: Integer — Required, unique; assigned automatically, never changes
+* name: String — Required
+* address_line: String — Required
+* city: String — Required
+* state: String — Required, 2-letter US state
+* zip: String — Required
+* number: Integer — Customer number; unique; assigned 1001, 1002, ...; printed on invoices
+* main_contact_name: String — Required (main contact)
+* main_contact_email: String — Required (main contact); valid email format
+* main_contact_phone: String — Optional (main contact)
+* billing_terms: Integer — Required; 15 or 30 (days)
+* is_active: Boolean — Required, false after deactivation
 
 ### `customer_roles` table
 
 Agreed rate per billing role for one customer; default rate for that customer's new projects.
 
-| Field | Type | Rules |
-|---|---|---|
-| `customerId` | INTEGER FK | → `customers.id` |
-| `roleId` | INTEGER FK | → `roles.id`; unique per customer |
-| `rate` | DECIMAL(10,2) | Required; > 0 |
+* customer_id: Integer — References `customers.customer_id`
+* role_id: Integer — References `roles.role_id`; unique per customer
+* rate: Decimal — Required; > 0
 
 ---
 

@@ -189,60 +189,52 @@
 
 ### `projects` table
 
-Sheet: **Projects**. The *cost control info* column is held in `managerId`, `billingPeriod` and `internal`.
+Sheet: **Projects**. The *cost control info* column is held in `manager_id`, `billing_period` and `internal`.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `code` | STRING | Unique; customer number plus a sequence |
-| `name` | STRING | Required |
-| `description` | STRING | Optional; printed on invoices |
-| `customerId` | INTEGER FK | → `customers.id`; required |
-| `startDate` | DATE | Required |
-| `estEndDate` | DATE | Required; not before `startDate` |
-| `budget` | DECIMAL(12,2) | Required; initial budget; > 0 |
-| `revisedBudget` | DECIMAL(12,2) | Starts equal to `budget`; changes kept in history |
-| `managerId` | INTEGER FK | → `employees.id` (cost control) |
-| `billingPeriod` | ENUM | `WEEKLY` / `BIWEEKLY` / `MONTHLY`; default `BIWEEKLY` (cost control) |
-| `internal` | BOOLEAN | True = non-billable internal project (cost control) |
-| `status` | ENUM | `PENDING` / `ACTIVE` / `CLOSED` |
+* project_id: Integer — Required, unique; assigned automatically, never changes
+* code: String — Unique; customer number plus a sequence
+* name: String — Required
+* description: String — Optional; printed on invoices
+* customer_id: Integer — References `customers.customer_id`; required
+* start_date: Date — Required
+* est_end_date: Date — Required; not before `start_date`
+* budget: Decimal — Required; initial budget; > 0
+* revised_budget: Decimal — Starts equal to `budget`; changes kept in history
+* manager_id: Integer — References `employees.employee_id` (cost control)
+* billing_period: String — `WEEKLY` / `BIWEEKLY` / `MONTHLY`; default `BIWEEKLY` (cost control)
+* internal: Boolean — True = non-billable internal project (cost control)
+* status: String — `PENDING` / `ACTIVE` / `CLOSED`
 
 ### `project_roles` table
 
 Sheet: **Project Role**. Rate by role, by project.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `projectId` | INTEGER FK | → `projects.id` |
-| `roleId` | INTEGER FK | → `roles.id`; unique per project |
-| `rate` | DECIMAL(10,2) | Required; defaults from `customer_roles.rate`, else `roles.standardRate` |
+* project_role_id: Integer — Required, unique; assigned automatically, never changes
+* project_id: Integer — References `projects.project_id`
+* role_id: Integer — References `roles.role_id`; unique per project
+* rate: Decimal — Required; defaults from `customer_roles.rate`, else `roles.standard_rate`
 
 ### `project_role_assignments` table
 
 Sheet: **Project Role Assign**. Who works on the project in which role.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `projectId` | INTEGER FK | → `projects.id` |
-| `projectRoleId` | INTEGER FK | → `project_roles.id`; same project |
-| `employeeId` | INTEGER FK | → `employees.id`; unique per project role |
-| `status` | ENUM | `ACTIVE` / `INACTIVE` |
+* assignment_id: Integer — Required, unique; assigned automatically, never changes
+* project_id: Integer — References `projects.project_id`
+* project_role_id: Integer — References `project_roles.project_role_id`; same project
+* employee_id: Integer — References `employees.employee_id`; unique per project role
+* is_active: Boolean — Required, false after deactivation
 
 ### `project_contacts` table
 
 Project sponsor and invoice recipient at the customer.
 
-| Field | Type | Rules |
-|---|---|---|
-| `id` | INTEGER PK | Auto-increment; no meaning; never changes |
-| `projectId` | INTEGER FK | → `projects.id` |
-| `name` | STRING | Required |
-| `email` | STRING | Required; valid email format |
-| `phone` | STRING | Optional |
-| `isSponsor` | BOOLEAN | Exactly one sponsor per project |
-| `isInvoiceRecipient` | BOOLEAN | Exactly one invoice recipient per project |
+* contact_id: Integer — Required, unique; assigned automatically, never changes
+* project_id: Integer — References `projects.project_id`
+* name: String — Required
+* email: String — Required; valid email format
+* phone: String — Optional
+* is_sponsor: Boolean — Exactly one sponsor per project
+* is_invoice_recipient: Boolean — Exactly one invoice recipient per project
 
 ---
 
