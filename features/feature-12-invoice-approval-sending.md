@@ -143,20 +143,24 @@
 
 Owned by [Feature 10](feature-10-invoice-maintenance.md). Fields this feature changes:
 
-* invoice_id: Integer — Existing invoice
-* status: String — `PENDING` references `APPROVED` (project manager or `OWNER`) references `INVOICED` (after a successful send); locked once `INVOICED`
-* approved_by: Integer — References `employees.employee_id`
-* approved_at: DateTime — Set on approval
+| Field | Type | Rules |
+|---|---|---|
+| `invoice_id` | Integer | Existing invoice |
+| `status` | String | `PENDING` references `APPROVED` (project manager or `OWNER`) references `INVOICED` (after a successful send); locked once `INVOICED` |
+| `approved_by` | Integer | References `employees.employee_id` |
+| `approved_at` | DateTime | Set on approval |
 
 ### `invoice_sends` table
 
-* send_id: Integer — Required, unique; assigned automatically, never changes
-* invoice_id: Integer — References `invoices.invoice_id`
-* sent_at: DateTime — Required
-* method: String — `EMAIL` / `PRINT`
-* recipient: String — Invoice recipient email
-* sent_by: Integer — References `employees.employee_id`
-* result: String — `SENT` / `FAILED`
+| Field | Type | Rules |
+|---|---|---|
+| `send_id` | Integer | Required, unique; assigned automatically, never changes |
+| `invoice_id` | Integer | References `invoices.invoice_id` |
+| `sent_at` | DateTime | Required |
+| `method` | String | `EMAIL` / `PRINT` |
+| `recipient` | String | Invoice recipient email |
+| `sent_by` | Integer | References `employees.employee_id` |
+| `result` | String | `SENT` / `FAILED` |
 
 ---
 

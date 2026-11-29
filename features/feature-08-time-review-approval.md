@@ -143,22 +143,26 @@
 
 Owned by [Feature 7](feature-07-time-entry.md). Fields this feature changes:
 
-* time_entry_id: Integer — Existing time entry
-* status: String — `ENTERED` references `APPROVED` or `DENIED`; `APPROVED` references `ENTERED` on reopen; never changed once `INVOICED`
-* denial_reason: String — Required when `DENIED`
-* approved_by: Integer — References `employees.employee_id`; the project manager or `OWNER`; never the entry's own person
-* approved_at: DateTime — Set on approval
+| Field | Type | Rules |
+|---|---|---|
+| `time_entry_id` | Integer | Existing time entry |
+| `status` | String | `ENTERED` references `APPROVED` or `DENIED`; `APPROVED` references `ENTERED` on reopen; never changed once `INVOICED` |
+| `denial_reason` | String | Required when `DENIED` |
+| `approved_by` | Integer | References `employees.employee_id`; the project manager or `OWNER`; never the entry's own person |
+| `approved_at` | DateTime | Set on approval |
 
 ### `time_approvals` table
 
 History of every approve, deny and reopen; cannot be edited.
 
-* approval_id: Integer — Required, unique; assigned automatically, never changes
-* time_entry_id: Integer — Required, references `project_time.time_entry_id`
-* action: String — `APPROVE` / `DENY` / `REOPEN`
-* reason: String — Required for `DENY` and `REOPEN`
-* acted_by: Integer — Required, references `employees.employee_id`
-* acted_at: DateTime — Required
+| Field | Type | Rules |
+|---|---|---|
+| `approval_id` | Integer | Required, unique; assigned automatically, never changes |
+| `time_entry_id` | Integer | Required, references `project_time.time_entry_id` |
+| `action` | String | `APPROVE` / `DENY` / `REOPEN` |
+| `reason` | String | Required for `DENY` and `REOPEN` |
+| `acted_by` | Integer | Required, references `employees.employee_id` |
+| `acted_at` | DateTime | Required |
 
 ---
 

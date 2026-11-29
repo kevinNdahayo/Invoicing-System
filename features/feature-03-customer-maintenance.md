@@ -142,26 +142,30 @@
 
 Sheet: **Customers**.
 
-* customer_id: Integer — Required, unique; assigned automatically, never changes
-* name: String — Required
-* address_line: String — Required
-* city: String — Required
-* state: String — Required, 2-letter US state
-* zip: String — Required
-* number: Integer — Customer number; unique; assigned 1001, 1002, ...; printed on invoices
-* main_contact_name: String — Required (main contact)
-* main_contact_email: String — Required (main contact); valid email format
-* main_contact_phone: String — Optional (main contact)
-* billing_terms: Integer — Required; 15 or 30 (days)
-* is_active: Boolean — Required, false after deactivation
+| Field | Type | Rules |
+|---|---|---|
+| `customer_id` | Integer | Required, unique; assigned automatically, never changes |
+| `name` | String | Required |
+| `address_line` | String | Required |
+| `city` | String | Required |
+| `state` | String | Required, 2-letter US state |
+| `zip` | String | Required |
+| `number` | Integer | Customer number; unique; assigned 1001, 1002, ...; printed on invoices |
+| `main_contact_name` | String | Required (main contact) |
+| `main_contact_email` | String | Required (main contact); valid email format |
+| `main_contact_phone` | String | Optional (main contact) |
+| `billing_terms` | Integer | Required; 15 or 30 (days) |
+| `is_active` | Boolean | Required, false after deactivation |
 
 ### `customer_roles` table
 
 Agreed rate per billing role for one customer; default rate for that customer's new projects.
 
-* customer_id: Integer — References `customers.customer_id`
-* role_id: Integer — References `roles.role_id`; unique per customer
-* rate: Decimal — Required; > 0
+| Field | Type | Rules |
+|---|---|---|
+| `customer_id` | Integer | References `customers.customer_id` |
+| `role_id` | Integer | References `roles.role_id`; unique per customer |
+| `rate` | Decimal | Required; > 0 |
 
 ---
 
