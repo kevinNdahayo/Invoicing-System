@@ -1,10 +1,10 @@
 # Feature: Time Review and Approval
 
-**Feature ID:** 8
-**Branch pattern:** `feature/08-time-review-approval`
-**Status:** Draft
-**Created:** 2026-11-28
-**Input:** Project managers review the time their team entered on their projects, approve or deny it, and see who has not entered time. Only approved time can be invoiced.
+**Feature ID:** 8\
+**Branch pattern:** `feature/08-time-review-approval`\
+**Status:** Draft\
+**Created:** 2026-11-28\
+**Input:** Let project managers approve or deny their team's time and see who has not entered time.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md), [Feature 7 — Time Entry](feature-07-time-entry.md)
 
 ---
@@ -15,112 +15,105 @@
 
 **As a** project manager
 **I want to** see all entered time on my projects that is waiting for review, grouped by person
-**So that** I can check it before it is billed
-
-**Priority:** P1
-**Independent test:** The review list shows only ENTERED entries on my projects
-**Acceptance scenarios:** see ### US-8.1 under Gherkin AC
+**So that** I can check it before it is billed\
+**Priority:** P1\
+**Independent test:** Log in as the manager of Web Portal and open the review list; only ENTERED entries on projects they manage are listed\
+**Acceptance Scenarios:** see ### US-8.1 under Gherkin AC
 
 ### US-8.2: Approve time
 
 **As a** project manager
 **I want to** approve one entry, selected entries, or a whole person/period at once
-**So that** it becomes billable and no longer changes
-
-**Priority:** P1
-**Independent test:** Approve 10 entries; they become APPROVED and are locked
-**Acceptance scenarios:** see ### US-8.2 under Gherkin AC
+**So that** it becomes billable and no longer changes\
+**Priority:** P1\
+**Independent test:** Approve Sam's 10 ENTERED entries for 12-01 to 12-15 in one action; all 10 are APPROVED and Sam can no longer change them\
+**Acceptance Scenarios:** see ### US-8.2 under Gherkin AC
 
 ### US-8.3: Deny time
 
 **As a** project manager
 **I want to** deny an entry with a reason
-**So that** the person can correct it
-
-**Priority:** P1
-**Independent test:** Deny an entry with a reason; the entry becomes DENIED and the person sees the reason
-**Acceptance scenarios:** see ### US-8.3 under Gherkin AC
+**So that** the person can correct it\
+**Priority:** P1\
+**Independent test:** Deny an entry with reason "Wrong project"; the entry is DENIED and the person sees the reason on their timesheet\
+**Acceptance Scenarios:** see ### US-8.3 under Gherkin AC
 
 ### US-8.4: See who is missing time
 
 **As a** project manager
 **I want to** see which people on my projects have not entered time for the period
-**So that** I can ask them to enter it before invoicing
-
-**Priority:** P1
-**Independent test:** A person with no entries for yesterday appears on the missing-time list
-**Acceptance scenarios:** see ### US-8.4 under Gherkin AC
+**So that** I can ask them to enter it before invoicing\
+**Priority:** P1\
+**Independent test:** A person assigned to the manager's active project has no time for the previous weekday; the missing-time list shows that person and date\
+**Acceptance Scenarios:** see ### US-8.4 under Gherkin AC
 
 ### US-8.5: Reopen approved time
 
 **As a** project manager
 **I want to** take back an approval before the time is invoiced
-**So that** mistakes found later can be fixed
-
-**Priority:** P2
-**Independent test:** Reopen an approved entry; it becomes ENTERED again and the person is told
-**Acceptance scenarios:** see ### US-8.5 under Gherkin AC
+**So that** mistakes found later can be fixed\
+**Priority:** P2\
+**Independent test:** Reopen an APPROVED entry that is not invoiced, with a reason; it is ENTERED again and the person is notified\
+**Acceptance Scenarios:** see ### US-8.5 under Gherkin AC
 
 ---
 
-## Requirements
-
-### Functional Requirements
+## Functional Requirements
 
 **Review**
 
-- **FR-001**: A project manager MUST see the time entries of the projects they manage with status `ENTERED`, showing person, date, project, role, hours, description, and rate (so they can judge cost).
-- **FR-002**: The review list MUST be filterable by project, person, date range, and status, and MUST show totals of hours and dollars.
-- **FR-003**: The project manager is **responsible** for their team's time: if someone's time is not entered, it is the manager's job to get it entered. The accounting clerk MUST NOT be the one who chases people (see US-8.4).
+- **FR-001:** A project manager MUST see the time entries of the projects they manage with status `ENTERED`, showing person, date, project, role, hours, description, and rate.
+- **FR-002:** The review list MUST be filterable by project, person, date range, and status, and MUST show totals of hours and dollars.
+- **FR-003:** The project manager is **responsible** for their team's time: if someone's time is not entered, it is the manager's job to get it entered. The accounting clerk MUST NOT be the one who chases people (see US-8.4).
 
 **Approve and deny**
 
-- **FR-004**: Approving an entry MUST set its status to `APPROVED` and record who approved it and when.
-- **FR-005**: A project manager MAY approve many entries in one action (for a person, a project, or a date range).
-- **FR-006**: Denying an entry MUST require a **reason**, set its status to `DENIED`, and notify the person by email and on their timesheet.
-- **FR-007**: Only `APPROVED` time MAY be used to create invoice lines (Feature 11).
-- **FR-008**: A project manager MUST NOT approve their own time. Their time MUST be approved by an `ADMIN`.
-- **FR-009**: A project manager MAY only approve or deny time on projects they manage. `ADMIN` MAY approve or deny time on any project (the admin can cover for an absent manager) and MAY view the review list and the missing-time list.
+- **FR-004:** Approving an entry MUST set its status to `APPROVED` and record who approved it and when.
+- **FR-005:** A project manager MAY approve many entries in one action (for a person, a project, or a date range).
+- **FR-006:** Denying an entry MUST require a **reason**, set its status to `DENIED`, and notify the person by email and on their timesheet.
+- **FR-007:** Only `APPROVED` time MAY be used to create invoice lines (Feature 11).
+- **FR-008:** A project manager MUST NOT approve their own time. Their time MUST be approved by an `ADMIN`.
+- **FR-009:** A project manager MAY only approve or deny time on projects they manage. `ADMIN` MAY approve or deny time on any project (the admin can cover for an absent manager) and MAY view the review list and the missing-time list.
 
 **Reopening**
 
-- **FR-010**: A project manager (or `ADMIN`) MAY reopen an `APPROVED` entry that is not `INVOICED`. It MUST return to `ENTERED` with a recorded reason and the person is notified. If the entry is already on a pending invoice, the system MUST warn that the invoice line will be recalculated or the invoice voided (Feature 10).
-- **FR-011**: An `INVOICED` entry MUST NOT be reopened by anyone. Corrections are made as credits on a later invoice.
+- **FR-010:** A project manager (or `ADMIN`) MAY reopen an `APPROVED` entry that is not `INVOICED`. It MUST return to `ENTERED` with a recorded reason and the person is notified. If the entry is already on a pending invoice, the system MUST warn that the invoice line will be recalculated or the invoice voided (Feature 10).
+- **FR-011:** An `INVOICED` entry MUST NOT be reopened by anyone. Corrections are made as credits on a later invoice.
 
 **Missing time**
 
-- **FR-012**: The **missing-time list** MUST show, for each person assigned to the project manager's active projects, the working days (Monday to Friday) in the chosen date range on which they have no time entries at all.
-- **FR-013**: The list is informational: the system does not know if someone was sick, on vacation, or on a holiday. A project manager can mark a day as "not working" for a person to hide it from the list.
-- **FR-014**: A person who is deactivated MUST NOT appear.
+- **FR-012:** The **missing-time list** MUST show, for each person assigned to the project manager's active projects, the working days (Monday to Friday) in the chosen date range on which they have no time entries at all.
+- **FR-013:** The list is informational: the system does not know if someone was sick, on vacation, or on a holiday. A project manager can mark a day as "not working" for a person to hide it from the list.
+- **FR-014:** A person who is deactivated MUST NOT appear.
 
 ---
 
 ## Assumptions
 
-- The client said the project manager reviews and approves time and is responsible for getting missing time entered. The accounting clerk's job starts only once time is approved.
-- The admin is the backup approver when a manager is away, and approves the managers' own time.
-- Approval is by entry, but entries are usually approved in bulk for the billing period.
-- Billing periods are two weeks by default, but projects can use weekly or monthly billing (Feature 6).
+- **A-1:** The project manager is responsible for getting missing time entered; the accounting clerk's work starts once time is approved.
+- **A-2:** The admin is the backup approver when a manager is away, and approves the managers' own time.
+- **A-3:** Entries are usually approved together for a whole billing period.
+- **A-4:** Billing periods are two weeks by default; a project can bill weekly or monthly (Feature 6).
 
 ---
 
 ## Edge Cases
 
-- Deny without a reason → `ValidationError`
-- Approve time on a project the manager does not manage → `NotFoundError`
-- Manager approves their own time → `NotAuthorizedError`
-- Approve an entry that is already approved or invoiced → no change (no error)
-- Reopen an invoiced entry → `ConflictError`
-- Person has no time because the whole team was off → manager marks days as not working
+| ID | Situation | Expected behavior | Related |
+|---|---|---|---|
+| EC-1 | Denying an entry without a reason. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-006 |
+| EC-2 | Approving time on a project the manager does not manage. | Returns 404 Not Found. | FR-009 |
+| EC-3 | A project manager approves their own time. | Access denied (403 Forbidden). | FR-008 |
+| EC-4 | Reopening an `INVOICED` entry. | Rejected as an invalid status transition (409 Conflict). | FR-011 |
 
 ---
 
 ## Success Criteria
 
-- **SC-001**: Every Gherkin scenario has at least one automated test before merge
-- **SC-002**: No invoice line is ever created from time that is not Approved
-- **SC-003**: Every approval and denial records who and when
-- **SC-004**: A manager can approve a person's whole period in one action
+- **SC-1:** Every scenario under Gherkin AC passes.
+- **SC-2:** No invoice line is ever created from time that is not `APPROVED`.
+- **SC-3:** Every approval and denial records who did it and when.
+- **SC-4:** A manager can approve a person's whole billing period in one action.
 
 ---
 
@@ -141,27 +134,25 @@
 
 ### `project_time` table
 
-Owned by [Feature 7](feature-07-time-entry.md). Fields this feature changes:
+Owned by [Feature 7](feature-07-time-entry.md).
 
 | Field | Type | Rules |
 |---|---|---|
-| `time_entry_id` | Integer | Existing time entry |
-| `status` | String | `ENTERED` → `APPROVED` or `DENIED`; `APPROVED` → `ENTERED` on reopen; never changed once `INVOICED` |
+| `time_entry_id` | Integer | Required; unique |
+| `status` | String | Required; `ENTERED` / `APPROVED` / `DENIED` / `INVOICED` |
 | `denial_reason` | String | Required when `DENIED` |
-| `approved_by` | Integer | References `employees.employee_id`; the project manager or `ADMIN`; never the entry's own person |
-| `approved_at` | DateTime | Set on approval |
+| `approved_by` | Integer | Required when `APPROVED`; references `employees.employee_id`; not the entry's own person |
+| `approved_at` | DateTime | Required when `APPROVED` |
 
 ### `time_approvals` table
 
-History of every approve, deny and reopen; cannot be edited.
-
 | Field | Type | Rules |
 |---|---|---|
-| `approval_id` | Integer | Required, unique; assigned automatically, never changes |
-| `time_entry_id` | Integer | Required, references `project_time.time_entry_id` |
-| `action` | String | `APPROVE` / `DENY` / `REOPEN` |
+| `approval_id` | Integer | Required; unique |
+| `time_entry_id` | Integer | Required; references `project_time.time_entry_id` |
+| `action` | String | Required; `APPROVE` / `DENY` / `REOPEN` |
 | `reason` | String | Required for `DENY` and `REOPEN` |
-| `acted_by` | Integer | Required, references `employees.employee_id` |
+| `acted_by` | Integer | Required; references `employees.employee_id` |
 | `acted_at` | DateTime | Required |
 
 ---
@@ -192,14 +183,14 @@ History of every approve, deny and reopen; cannot be edited.
 
 - **Given** the manager has ENTERED time on their own project
 - **When** the manager tries to approve it
-- **Then** the system returns `NotAuthorizedError`
+- **Then** access is denied
 - **And** only an admin can approve it
 
 #### Scenario: Manager cannot approve another manager's project
 
 - **Given** project "Data Warehouse" is managed by someone else
 - **When** the manager tries to approve its time
-- **Then** the system returns `NotFoundError`
+- **Then** the system reports that it was not found
 
 ### US-8.3 — Deny time
 
@@ -214,7 +205,7 @@ History of every approve, deny and reopen; cannot be edited.
 
 - **Given** "Sam" has an ENTERED entry
 - **When** the manager denies it without a reason
-- **Then** the system gives a validation error
+- **Then** the system rejects it with a validation error
 
 ### US-8.4 — See who is missing time
 
@@ -244,4 +235,4 @@ History of every approve, deny and reopen; cannot be edited.
 
 - **Given** an INVOICED entry
 - **When** the manager tries to reopen it
-- **Then** the system gives a conflict error
+- **Then** the system rejects it as an invalid status transition
