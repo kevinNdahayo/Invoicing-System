@@ -14,13 +14,13 @@ Words in `MONOSPACE` are values or error names. "MUST" means required, "MAY" mea
 
 The client is a company that builds **custom software projects for other companies**. They have had about 20 different clients over the last year. Projects run from about 3 months to 18 months; large ones are split into smaller projects. They do not sell packaged software, so every customer has a different problem.
 
-- **Staff:** All employees are **salaried** (paid a fixed amount each month), so they are not paid by the hour. They still must record their time because the **company bills customers by the hour**. Some work is done by **contractors** who are not employees but record hours the same way.
+- **Staff:** All employees are **salaried** (paid a fixed amount each month), so they are not paid by the hour. They still must record their time because the **company bills customers by the hour**. Contractors also do some of the work; in the system they are team members like everyone else.
 - **Roles and rates:** People have wide skills and play different roles on different projects, and even different roles on the same project. A project manager who also writes code is billed at the senior programmer rate for coding time and at the project manager rate for management time. Each role has an hourly rate (for example, a programmer at 125.00 an hour).
 - **Rates by project:** Rates are agreed in the customer's contract and can differ between customers and between projects. Next year the company may raise rates for new customers while existing ones keep their agreed rate. So rates are kept **by role, by project**.
 - **Billing:** Customers are normally billed **every two weeks** for the work done. Some projects could bill weekly or monthly. Each customer has payment terms of **15 or 30 days**.
 - **Customers and contacts:** Each customer has a name, mailing address, and customer number. Each project has its own sponsor and contact people at the customer (name, phone, email), and invoices go to the contact on the project.
 - **Budgets:** Each project has a budget and an estimated start and end date. Budgets are estimates. If the total drifts by about 10% the customer is told; a 50% or 100% overrun would be a bad surprise and must not happen.
-- **People in the company:** An owner, an office admin / accounting clerk, three project managers, and team members (programmers, analysts, graphic artists, and others).
+- **People in the company:** An office admin / accounting clerk, three project managers, and team members (programmers, analysts, graphic artists, and others).
 
 ## 3. Current Problems and Goals
 
@@ -45,7 +45,7 @@ The client is a company that builds **custom software projects for other compani
 ### 4.1 In scope (this version)
 
 - Log in, roles, and what each person may do (Feature 1).
-- Maintaining our company, customers, employees/contractors, billing roles, and projects with their rates, contacts, and assignments (Features 2–6).
+- Maintaining our company, customers, employees, billing roles, and projects with their rates, contacts, and assignments (Features 2–6).
 - Entering, reviewing, approving, and reminding about time (Features 7, 8, 14) and entering expenses with receipts (Feature 9).
 - Generating, editing, approving, and sending invoices, including credits and discounts (Features 10–12).
 - Project budget tracking (Feature 13).
@@ -61,45 +61,44 @@ The client is a company that builds **custom software projects for other compani
 
 ## 5. Users and Access Roles
 
-The system has four **access roles**. They are different from **billing roles** (Programmer, Project Manager, ...), which only decide the billing rate on a project.
+The system has three **access roles**. They are different from **billing roles** (Programmer, Project Manager, ...), which only decide the billing rate on a project.
 
 | Access role | Who | Main work in the system |
 |---|---|---|
-| `OWNER` | The company owner | Can do everything, because if someone is away someone else must be able to do it. Appoints the admin (the accounting clerk) and approves project managers' own time. |
-| `ADMIN` | Office admin / accounting clerk | Maintains the one-time data (company, customers, people, billing roles), enters expenses, generates and sends invoices, and sees what is waiting. Does most of what the owner does. |
+| `ADMIN` | Office admin / accounting clerk | Can do everything, so someone can always cover when a person is away. Maintains the one-time data (company, customers, people, billing roles), enters expenses, generates and sends invoices, appoints other admins, and approves project managers' own time. |
 | `PROJECT_MANAGER` | Three project managers | Sets up projects, project roles, rates, and assignments; reviews and approves time; approves invoices; tracks the budget; makes sure their team enters time. |
-| `TEAM_MEMBER` | Employees and contractors | Log in, enter time and expenses on projects they are assigned to, and maintain their own profile. |
+| `TEAM_MEMBER` | Everyone who works on projects | Log in, enter time and expenses on projects they are assigned to, and maintain their own profile. |
 
 ### 5.1 Access matrix
 
 V = view, E = add/edit, A = approve/deny, G = generate/send, "own" = only their own projects or own records, — = no access.
 
-| Function (Feature) | OWNER | ADMIN | PROJECT_MANAGER | TEAM_MEMBER |
-|---|---|---|---|---|
-| Log in / out, own profile (1, 4) | E | E | E | E |
-| Company information (2) | E | E | — | — |
-| Customers and customer rates (3) | E | E | V | — |
-| Employees and contractors (4) | E | E (not owner/admin roles) | V list | own profile |
-| Billing roles and standard rates (5) | E | E | V | — |
-| Projects, project roles, assignments (6) | E | E | E own; may add new | V own (no rates/budget) |
-| Enter time (7) | E | E (on behalf) | E own | E own |
-| Review / approve time (8) | A all | V | A own projects | — |
-| Enter expenses (9) | E | E | E own | E own |
-| View / edit invoices (10) | E | E | V own | — |
-| Generate invoices (11) | G | G | — | — |
-| Approve invoices (12) | A all | — | A own projects | — |
-| Send invoices (12) | G | G | — | — |
-| Project budget tracking (13) | V all | V all | V own | — |
-| Time reminders (14) — settings | E | E | — | receive |
+| Function (Feature) | ADMIN | PROJECT_MANAGER | TEAM_MEMBER |
+|---|---|---|---|
+| Log in / out, own profile (1, 4) | E | E | E |
+| Company information (2) | E | — | — |
+| Customers and customer rates (3) | E | V | — |
+| Employees (4) | E | V list | own profile |
+| Billing roles and standard rates (5) | E | V | — |
+| Projects, project roles, assignments (6) | E | E own; may add new | V own (no rates/budget) |
+| Enter time (7) | E | E own | E own |
+| Review / approve time (8) | A all | A own projects | — |
+| Enter expenses (9) | E | E own | E own |
+| View / edit invoices (10) | E | V own | — |
+| Generate invoices (11) | G | — | — |
+| Approve invoices (12) | A all | A own projects | — |
+| Send invoices (12) | G | — | — |
+| Project budget tracking (13) | V all | V own | — |
+| Time reminders (14) — settings | E | — | receive |
 
-A person MAY be project manager on one project and a team member on another, so project-level permissions are always checked per project. A contractor is a team member with a "contractor" flag.
+A person MAY be project manager on one project and a team member on another, so project-level permissions are always checked per project.
 
 ## 6. How the System Works
 
 ### 6.1 End-to-end flow
 
 ```
- SET UP (admin/owner)        PROJECT (manager)         DAILY WORK (team)
+ SET UP (admin)              PROJECT (manager)         DAILY WORK (team)
  company, roles, people  ->  project, roles, rates, -> enter time + expenses
  customers, rates            contacts, assignments     (reminders if missing)
                                                               |
@@ -108,7 +107,7 @@ A person MAY be project manager on one project and a team member on another, so 
                        status INVOICED   status APPROVED       status PENDING          or denies)
 ```
 
-1. **Set up (one time, by admin/owner).** Enter our company information and remit-to details; add billing roles with standard rates; add employees and contractors with their access role.
+1. **Set up (one time, by admin).** Enter our company information and remit-to details; add billing roles with standard rates; add employees with their access role.
 2. **Customer and project (by admin and project manager).** When a contract is signed, the customer is added with payment terms (15 or 30 days) and agreed role rates. The project manager sets up each project: name, description, dates, budget, contacts (sponsor and invoice recipient), the billing roles with rates, and assigns people to roles. Projects start as Pending and become Active when ready.
 3. **Daily work (team members).** Each day people enter the **hours they worked on a project in a role**. If someone forgets, they are reminded by email the next morning. Expenses (travel, software, cloud services) are entered with a receipt.
 4. **Review (project manager).** The manager reviews entered time, approves or denies it (with a reason), and makes sure missing time is entered. Only **approved** time can be billed.
@@ -161,7 +160,7 @@ The model was worked out together in Part 2 and is captured in the data model sp
 | Customer | ID, customer number (1001, 1002, ...), name, address, payment terms (15/30), main contact (name, phone, email), active | Has many projects and customer billing roles |
 | Billing Role | ID, name, description, standard rate, active | Used by customer roles and project roles |
 | Customer Billing Role | customer ID, billing role ID, agreed rate | Default rate for new projects |
-| Employee | ID, name, title, email, username, password (hashed), access role, type (employee/contractor), active | Has assignments, time entries, expenses |
+| Employee | ID, name, title, email, username, password (hashed), access role, active | Has assignments, time entries, expenses |
 | Project | ID, project code, customer ID, name, description, status, start date, estimated end date, initial budget, revised budget, billing period, manager, internal flag | Belongs to a customer; has project roles, contacts, expenses |
 | Project Role | ID, project ID, billing role ID, rate (by role by project), active | One per role per project |
 | Project Role Assignment | ID, project role ID, employee ID, active | Says who works on the project in which role |
@@ -200,18 +199,18 @@ The model was worked out together in Part 2 and is captured in the data model sp
 | # | Feature | Main users | Depends on |
 |---|---|---|---|
 | 1 | User Authorization | Everyone | — |
-| 2 | Company Maintenance | Owner, Admin | 1 |
-| 3 | Customer Maintenance | Owner, Admin | 1, 5 |
-| 4 | Employee Maintenance | Owner, Admin, everyone (own profile) | 1 |
-| 5 | Billing Role Maintenance | Owner, Admin | 1 |
-| 6 | Project Maintenance | Project manager, Admin, Owner | 1, 3, 4, 5 |
+| 2 | Company Maintenance | Admin | 1 |
+| 3 | Customer Maintenance | Admin | 1, 5 |
+| 4 | Employee Maintenance | Admin, everyone (own profile) | 1 |
+| 5 | Billing Role Maintenance | Admin | 1 |
+| 6 | Project Maintenance | Project manager, Admin | 1, 3, 4, 5 |
 | 7 | Time Entry | Team members | 1, 6 |
-| 8 | Time Review and Approval | Project manager, Owner | 1, 7 |
+| 8 | Time Review and Approval | Project manager, Admin | 1, 7 |
 | 9 | Expense Entry | Team members, Admin | 1, 6 |
-| 10 | Invoice Maintenance | Admin, Owner, Project manager (view) | 1, 3, 6, 11 |
-| 11 | Invoice Generation | Admin, Owner | 2, 3, 6, 8, 9, 10 |
+| 10 | Invoice Maintenance | Admin, Project manager (view) | 1, 3, 6, 11 |
+| 11 | Invoice Generation | Admin | 2, 3, 6, 8, 9, 10 |
 | 12 | Invoice Approval and Sending | Project manager, Admin | 10, 11 |
-| 13 | Project Budget Tracking | Project manager, Owner | 6, 7, 9, 11 |
+| 13 | Project Budget Tracking | Project manager, Admin | 6, 7, 9, 11 |
 | 14 | Time Entry Reminders | Team members (receive), Admin | 4, 6, 7 |
 
 Suggested build order: 1 → 5 → 2, 3, 4 → 6 → 7, 9 → 8 → 11 → 10 → 12 → 13, 14. Features 2–6 are "maintain" features, which are straightforward; Feature 11 is the specialized feature that gives the system its purpose.
@@ -237,10 +236,10 @@ Suggested build order: 1 → 5 → 2, 3, 4 → 6 → 7, 9 → 8 → 11 → 10 �
 
 | Topic | Question | Feature |
 |---|---|---|
-| Time approval backup | Can the admin (accounting clerk) approve time if a project manager is away, or only the owner? (Spec: only the owner; client said the owner "can do everything".) | 8 |
-| Who approves a manager's own time | A project manager cannot approve their own time. Spec: the owner approves it. Not stated by the client. | 8 |
+| Time approval backup | Can the admin (accounting clerk) approve time if a project manager is away? (Spec: yes.) | 8 |
+| Who approves a manager's own time | A project manager cannot approve their own time. Spec: an admin approves it. Not stated by the client. | 8 |
 | Expense approval | Do expenses need approval before billing? Spec: no — they are reviewed by the manager when approving the invoice. | 9, 12 |
-| Who may add customers | Part 2 suggested the manager sets up the company when a contract is signed. Spec: only owner/admin add customers; managers set up projects. | 3, 6 |
+| Who may add customers | Part 2 suggested the manager sets up the company when a contract is signed. Spec: only admin add customers; managers set up projects. | 3, 6 |
 | Billing period | Default is every two weeks; some projects may bill weekly or monthly. Confirm that one setting per project is enough. | 6, 11 |
 | Time rounding and limits | Quarter-hour steps and a 24-hour daily maximum are suggested by us; the client only said "hours". | 7 |
 | Reminder opt-out | The recording is unclear about turning reminders off. Spec: employees cannot turn them off, admin can exclude people for a date range. | 14 |
@@ -276,12 +275,12 @@ Part 1 = `Invoicing System.m4a` (client interview); Part 2 = `Invoicing System 2
 | Reminders for missing time; easier entry | Part 1 21:50–23:35 | 7, 14 |
 | Time editable during the period; becomes reviewed, then invoiced | Part 1 24:23–25:28 | 7, 8 |
 | Time is summarized by role and period; people not shown | Part 1 26:05–27:23 | 11 |
-| Contractors need access to enter hours | Part 1 29:45–30:07 | 4, 7 |
+| Contractors need access to enter hours (they are team members) | Part 1 29:45–30:07 | 4, 7 |
 | Setup: client, project (name, sponsor, budget, dates), roles, people | Part 1 31:24–31:52 | 6 |
 | PM sees spend versus budget; 10% tell customer; no big surprises | Part 1 32:12–32:55 | 13 |
 | PM responsible for missing time; clerk generates all invoices with one button; sent by email | Part 1 33:57–35:33 | 8, 11, 12 |
 | New roles need a rate; standard roles per company can be changed per project | Part 1 36:18–38:30 | 5, 6 |
-| Owner can do everything; admin does most; owner assigns the accounting role | Part 1 39:46–40:32 | 1, 4 |
+| Admin can do everything and assigns the accounting role | Part 1 39:46–40:32 | 1, 4 |
 | Cloud expenses billed monthly; clerk may enter expenses; surprise charges negotiated | Part 1 40:35–41:55 | 9 |
 | Discounts and refunds as a negative charge on the service line | Part 1 42:06–42:58 | 10 |
 | Entities list: company, employee, customer, project, roles, assignment, project time, invoice, line items | Part 2 00:00–02:33, 13:03–23:11 | 7 (data model) |
@@ -291,7 +290,7 @@ Part 1 = `Invoicing System.m4a` (client interview); Part 2 = `Invoicing System 2
 | Deactivate rather than delete people with history | Part 2 27:49–28:32 | 4 |
 | Only approved time creates invoice lines; time links to its line | Part 2 28:45–30:24 | 8, 11 |
 | Maintain features versus the specialized create-invoices feature | Part 2 32:26–35:18, 40:10–40:42 | 10, 11 |
-| Who uses what: admin/owner do maintenance and invoices; employees enter time; PMs set up projects and review | Part 2 35:46–38:20 | 1, 6, 8 |
+| Who uses what: admin do maintenance and invoices; employees enter time; PMs set up projects and review | Part 2 35:46–38:20 | 1, 6, 8 |
 | Invoice sent to the project's customer contact; bill weekly, bi-weekly, or monthly | Part 2 41:13–42:01 | 6, 11, 12 |
 | Customer number such as 1001 and 1002, printed on invoices | Part 2 38:50–39:49 | 3 |
 
@@ -299,7 +298,7 @@ Part 1 = `Invoicing System.m4a` (client interview); Part 2 = `Invoicing System 2
 
 | Term | Meaning |
 |---|---|
-| Access role | What a person is allowed to do in the system: Owner, Admin, Project Manager, or Team Member. |
+| Access role | What a person is allowed to do in the system: Admin, Project Manager, or Team Member. |
 | Billing role | The kind of work billed on a project (Programmer, Senior Programmer, Project Manager, System Analyst, ...). It sets the hourly rate. |
 | Project role | A billing role used on a specific project, with the rate agreed for that project. |
 | Assignment | A person filling a project role on a project. A person can have several on one project. |
